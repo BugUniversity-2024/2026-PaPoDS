@@ -1,0 +1,90 @@
+@startuml
+title JC2504 Analytical Virtual Tables
+hide circle
+skinparam linetype ortho
+
+entity v_weapon_effectiveness {
+  season_id
+  season_name
+  playlist_id
+  playlist_name
+  item_variant_id
+  weapon_name
+  variant_name
+  rarity
+  total_eliminations
+  headshot_eliminations
+  headshot_rate
+  average_distance_m
+  unique_eliminators
+  matches_seen
+}
+
+entity v_player_rivalries {
+  season_id
+  season_name
+  player_low_id
+  player_low_name
+  player_high_id
+  player_high_name
+  low_eliminated_high_count
+  high_eliminated_low_count
+  total_encounters
+  latest_match_id
+  latest_event_time_seconds
+  latest_eliminator_id
+  latest_eliminated_id
+  balance_gap
+}
+
+entity v_outfit_match_results {
+  season_id
+  season_name
+  playlist_id
+  playlist_name
+  outfit_variant_id
+  outfit_name
+  variant_name
+  style_name
+  rarity
+  appearances
+  unique_players
+  wins
+  win_rate
+  average_placement
+  average_eliminations
+  average_damage_dealt
+}
+
+entity elimination_events
+entity matches
+entity seasons
+entity playlists
+entity item_variants
+entity items
+entity players
+entity player_loadout_snapshots
+entity match_participants
+entity cosmetic_variants
+entity cosmetics
+
+elimination_events --> v_weapon_effectiveness
+matches --> v_weapon_effectiveness
+seasons --> v_weapon_effectiveness
+playlists --> v_weapon_effectiveness
+item_variants --> v_weapon_effectiveness
+items --> v_weapon_effectiveness
+
+elimination_events --> v_player_rivalries
+matches --> v_player_rivalries
+seasons --> v_player_rivalries
+players --> v_player_rivalries
+
+player_loadout_snapshots --> v_outfit_match_results
+match_participants --> v_outfit_match_results
+matches --> v_outfit_match_results
+seasons --> v_outfit_match_results
+playlists --> v_outfit_match_results
+cosmetic_variants --> v_outfit_match_results
+cosmetics --> v_outfit_match_results
+@enduml
