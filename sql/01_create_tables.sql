@@ -359,12 +359,9 @@ CREATE TABLE elimination_events (
     ON DELETE CASCADE
     ON UPDATE CASCADE,
   CONSTRAINT fk_elimination_eliminator
-    FOREIGN KEY (eliminator_player_id) REFERENCES players(player_id)
-    ON DELETE SET NULL
-    ON UPDATE CASCADE,
+    FOREIGN KEY (eliminator_player_id) REFERENCES players(player_id),
   CONSTRAINT fk_elimination_eliminated
-    FOREIGN KEY (eliminated_player_id) REFERENCES players(player_id)
-    ON UPDATE CASCADE,
+    FOREIGN KEY (eliminated_player_id) REFERENCES players(player_id),
   CONSTRAINT fk_elimination_assist
     FOREIGN KEY (assist_player_id) REFERENCES players(player_id)
     ON DELETE SET NULL
