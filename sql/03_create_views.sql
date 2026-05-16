@@ -67,41 +67,69 @@ SELECT
     END
   ) AS high_eliminated_low_count,
   COUNT(*) AS total_encounters,
-  SUBSTRING_INDEX(
-    GROUP_CONCAT(
-      rivalry_base.match_id
-      ORDER BY rivalry_base.started_at DESC, rivalry_base.event_time_seconds DESC
-      SEPARATOR ','
-    ),
-    ',',
-    1
+  (
+    SELECT latest_match.match_id
+    FROM elimination_events latest_event
+    JOIN matches latest_match
+      ON latest_event.match_id = latest_match.match_id
+    WHERE
+      latest_match.season_id = rivalry_base.season_id
+      AND latest_event.is_full_elimination = TRUE
+      AND latest_event.eliminator_player_id IS NOT NULL
+      AND latest_event.eliminated_player_id IS NOT NULL
+      AND latest_event.eliminator_player_id <> latest_event.eliminated_player_id
+      AND LEAST(latest_event.eliminator_player_id, latest_event.eliminated_player_id) = rivalry_base.player_low_id
+      AND GREATEST(latest_event.eliminator_player_id, latest_event.eliminated_player_id) = rivalry_base.player_high_id
+    ORDER BY latest_match.started_at DESC, latest_event.event_time_seconds DESC
+    LIMIT 1
   ) AS latest_match_id,
-  SUBSTRING_INDEX(
-    GROUP_CONCAT(
-      rivalry_base.event_time_seconds
-      ORDER BY rivalry_base.started_at DESC, rivalry_base.event_time_seconds DESC
-      SEPARATOR ','
-    ),
-    ',',
-    1
+  (
+    SELECT latest_event.event_time_seconds
+    FROM elimination_events latest_event
+    JOIN matches latest_match
+      ON latest_event.match_id = latest_match.match_id
+    WHERE
+      latest_match.season_id = rivalry_base.season_id
+      AND latest_event.is_full_elimination = TRUE
+      AND latest_event.eliminator_player_id IS NOT NULL
+      AND latest_event.eliminated_player_id IS NOT NULL
+      AND latest_event.eliminator_player_id <> latest_event.eliminated_player_id
+      AND LEAST(latest_event.eliminator_player_id, latest_event.eliminated_player_id) = rivalry_base.player_low_id
+      AND GREATEST(latest_event.eliminator_player_id, latest_event.eliminated_player_id) = rivalry_base.player_high_id
+    ORDER BY latest_match.started_at DESC, latest_event.event_time_seconds DESC
+    LIMIT 1
   ) AS latest_event_time_seconds,
-  SUBSTRING_INDEX(
-    GROUP_CONCAT(
-      rivalry_base.eliminator_player_id
-      ORDER BY rivalry_base.started_at DESC, rivalry_base.event_time_seconds DESC
-      SEPARATOR ','
-    ),
-    ',',
-    1
+  (
+    SELECT latest_event.eliminator_player_id
+    FROM elimination_events latest_event
+    JOIN matches latest_match
+      ON latest_event.match_id = latest_match.match_id
+    WHERE
+      latest_match.season_id = rivalry_base.season_id
+      AND latest_event.is_full_elimination = TRUE
+      AND latest_event.eliminator_player_id IS NOT NULL
+      AND latest_event.eliminated_player_id IS NOT NULL
+      AND latest_event.eliminator_player_id <> latest_event.eliminated_player_id
+      AND LEAST(latest_event.eliminator_player_id, latest_event.eliminated_player_id) = rivalry_base.player_low_id
+      AND GREATEST(latest_event.eliminator_player_id, latest_event.eliminated_player_id) = rivalry_base.player_high_id
+    ORDER BY latest_match.started_at DESC, latest_event.event_time_seconds DESC
+    LIMIT 1
   ) AS latest_eliminator_id,
-  SUBSTRING_INDEX(
-    GROUP_CONCAT(
-      rivalry_base.eliminated_player_id
-      ORDER BY rivalry_base.started_at DESC, rivalry_base.event_time_seconds DESC
-      SEPARATOR ','
-    ),
-    ',',
-    1
+  (
+    SELECT latest_event.eliminated_player_id
+    FROM elimination_events latest_event
+    JOIN matches latest_match
+      ON latest_event.match_id = latest_match.match_id
+    WHERE
+      latest_match.season_id = rivalry_base.season_id
+      AND latest_event.is_full_elimination = TRUE
+      AND latest_event.eliminator_player_id IS NOT NULL
+      AND latest_event.eliminated_player_id IS NOT NULL
+      AND latest_event.eliminator_player_id <> latest_event.eliminated_player_id
+      AND LEAST(latest_event.eliminator_player_id, latest_event.eliminated_player_id) = rivalry_base.player_low_id
+      AND GREATEST(latest_event.eliminator_player_id, latest_event.eliminated_player_id) = rivalry_base.player_high_id
+    ORDER BY latest_match.started_at DESC, latest_event.event_time_seconds DESC
+    LIMIT 1
   ) AS latest_eliminated_id,
   ROUND(
     ABS(
