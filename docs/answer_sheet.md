@@ -46,6 +46,28 @@ Screenshots to attach:
 - Table structure screenshots showing keys and constraints.
 - Foreign-key relationship or designer view screenshot, if available.
 
+### Evidence Screenshots
+
+**Database table list**
+
+![phpMyAdmin table list](../snapshots/A3_phpmyadmin_table_list.png)
+
+**Representative table structures**
+
+![players table structure](../snapshots/A3_players_structure.png)
+
+![matches table structure](../snapshots/A3_matches_structure.png)
+
+![match_participants table structure](../snapshots/A3_match_participants_structure.png)
+
+![elimination_events table structure](../snapshots/A3_elimination_events_structure.png)
+
+![player_loadout_snapshots table structure](../snapshots/A3_player_loadout_snapshots_structure.png)
+
+![item_variants table structure](../snapshots/A3_item_variants_structure.png)
+
+![cosmetic_variants table structure](../snapshots/A3_cosmetic_variants_structure.png)
+
 ## Assignment 4: Sample Records
 
 Sample data is inserted by `sql/02_insert_data.sql`. The dataset includes records for every base table and is large enough to run all Assignment 5-7 queries.
@@ -67,6 +89,12 @@ Record coverage:
 Screenshot to attach:
 
 - phpMyAdmin browse view or successful import output for `sql/02_insert_data.sql`.
+
+### Evidence Screenshot
+
+The full dump execution screenshot demonstrates that table creation, record insertion, view creation, and sample queries can run successfully in MySQL.
+
+![MySQL full dump success](../snapshots/A12_mysql_full_dump_success.png)
 
 ## Assignment 5: Weapon Effectiveness Virtual Table
 
@@ -97,6 +125,28 @@ Screenshots to attach:
 - SQL used to create `v_weapon_effectiveness`.
 - Both Assignment 5 SQL queries from `sql/04_sample_queries.sql`.
 - Result table for both queries.
+
+### Evidence Screenshots
+
+**Virtual table list**
+
+![phpMyAdmin views list](../snapshots/A5_A7_phpmyadmin_views_list.png)
+
+**SQL used to create `v_weapon_effectiveness`**
+
+![SHOW CREATE VIEW v_weapon_effectiveness](../snapshots/A5_show_create_view_weapon.png)
+
+**Browse result for `v_weapon_effectiveness`**
+
+![v_weapon_effectiveness browse result](../snapshots/A5_v_weapon_effectiveness_browse.png)
+
+**Assignment 5 Query 1 result**
+
+![Assignment 5 query 1 phpMyAdmin result](../snapshots/A5_query1_phpmyadmin_result.png)
+
+**Assignment 5 Query 2 result**
+
+![Assignment 5 query 2 phpMyAdmin result](../snapshots/A5_query2_phpmyadmin_result.png)
 
 ## Assignment 6: Player Rivalries Virtual Table
 
@@ -135,6 +185,24 @@ Screenshots to attach:
 - Both Assignment 6 SQL queries from `sql/04_sample_queries.sql`.
 - Result table for both queries.
 
+### Evidence Screenshots
+
+**SQL used to create `v_player_rivalries`**
+
+![SHOW CREATE VIEW v_player_rivalries](../snapshots/A6_show_create_view_rivalries.png)
+
+**Browse result for `v_player_rivalries`**
+
+![v_player_rivalries browse result](../snapshots/A6_v_player_rivalries_browse.png)
+
+**Assignment 6 Query 1 result**
+
+![Assignment 6 query 1 phpMyAdmin result](../snapshots/A6_query1_phpmyadmin_result.png)
+
+**Assignment 6 Query 2 result**
+
+![Assignment 6 query 2 phpMyAdmin result](../snapshots/A6_query2_phpmyadmin_result.png)
+
 ## Assignment 7: Outfit Match Results Virtual Table
 
 View name: `v_outfit_match_results`
@@ -167,6 +235,24 @@ Screenshots to attach:
 - SQL used to create `v_outfit_match_results`.
 - Both Assignment 7 SQL queries from `sql/04_sample_queries.sql`.
 - Result table for both queries.
+
+### Evidence Screenshots
+
+**SQL used to create `v_outfit_match_results`**
+
+![SHOW CREATE VIEW v_outfit_match_results](../snapshots/A7_show_create_view_outfit.png)
+
+**Browse result for `v_outfit_match_results`**
+
+![v_outfit_match_results browse result](../snapshots/A7_v_outfit_match_results_browse.png)
+
+**Assignment 7 Query 1 result**
+
+![Assignment 7 query 1 phpMyAdmin result](../snapshots/A7_query1_phpmyadmin_result.png)
+
+**Assignment 7 Query 2 result**
+
+![Assignment 7 query 2 phpMyAdmin result](../snapshots/A7_query2_phpmyadmin_result.png)
 
 ## Assignment 8: XML Data Model and Validation
 
@@ -270,3 +356,13 @@ Final ZIP contents:
 - `xquery/` folder.
 - `diagrams/` folder.
 - `README.md`.
+
+### Evidence Screenshots
+
+**Full SQL dump execution**
+
+![MySQL full dump success](../snapshots/A12_mysql_full_dump_success.png)
+
+**Database object and view row-count summary**
+
+![MySQL summary check](../snapshots/A12_mysql_summary_check.png)
