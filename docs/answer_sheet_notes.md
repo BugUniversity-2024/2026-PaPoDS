@@ -114,6 +114,8 @@ The view joins `PlayerLoadoutSnapshot` to `MatchParticipant` using both `match_i
 
 The assignment text repeats the rivalry query from Assignment 6 as the second query for Assignment 7. Since Assignment 7 concerns Outfit performance, this solution interprets the second query as finding outfits with win rates closest to 50/50 and a sample size greater than 2.
 
+The second outfit query reads from `v_outfit_match_results` and regroups rows by season and outfit variant across playlists. This keeps the view at the required season + playlist + outfit level while allowing the query-level sample size to be greater than 2.
+
 ## XML and XQuery
 
 The XML file uses a relation-like structure rather than deeply nested objects. This keeps the data model close to the logical schema and makes the XQueries equivalent to the SQL queries.

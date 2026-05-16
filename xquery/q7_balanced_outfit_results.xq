@@ -17,8 +17,6 @@ subsequence(
     group by
       $seasonId := string($s/@season_id),
       $seasonName := string($s/season_name),
-      $playlistId := string($p/@playlist_id),
-      $playlistName := string($p/playlist_name),
       $outfitVariantId := string($variant/@cosmetic_variant_id),
       $outfitName := string($cosmetic/cosmetic_name),
       $variantName := string($variant/variant_name),
@@ -34,7 +32,7 @@ subsequence(
     return
       <outfit>
         <season>{$seasonName}</season>
-        <playlist>{$playlistName}</playlist>
+        <playlists_seen>{string-join(distinct-values($p/playlist_name/string()), ", ")}</playlists_seen>
         <outfit_name>{$outfitName}</outfit_name>
         <variant_name>{$variantName}</variant_name>
         <rarity>{$rarity}</rarity>

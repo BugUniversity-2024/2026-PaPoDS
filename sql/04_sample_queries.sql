@@ -110,17 +110,24 @@ LIMIT 10;
 -- this query finds outfits whose win rate is closest to 50/50, with sample size > 2.
 SELECT
   season_name,
-  playlist_name,
   outfit_name,
   variant_name,
   rarity,
-  appearances,
-  wins,
-  win_rate,
-  ABS(win_rate - 0.5000) AS distance_from_even_rate,
-  average_placement,
-  average_eliminations
+  GROUP_CONCAT(DISTINCT playlist_name ORDER BY playlist_name SEPARATOR ', ') AS playlists_seen,
+  SUM(appearances) AS appearances,
+  SUM(wins) AS wins,
+  ROUND(SUM(wins) / SUM(appearances), 4) AS win_rate,
+  ABS(ROUND(SUM(wins) / SUM(appearances), 4) - 0.5000) AS distance_from_even_rate,
+  ROUND(SUM(average_placement * appearances) / SUM(appearances), 2) AS average_placement,
+  ROUND(SUM(average_eliminations * appearances) / SUM(appearances), 2) AS average_eliminations
 FROM v_outfit_match_results
-WHERE appearances > 2
+GROUP BY
+  season_id,
+  season_name,
+  outfit_variant_id,
+  outfit_name,
+  variant_name,
+  rarity
+HAVING SUM(appearances) > 2
 ORDER BY distance_from_even_rate ASC, appearances DESC, outfit_name
 LIMIT 10;

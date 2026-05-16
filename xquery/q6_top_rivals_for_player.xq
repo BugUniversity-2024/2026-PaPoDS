@@ -1,8 +1,9 @@
 xquery version "3.1";
 
+let $targetPlayerId := "1"
+return
 subsequence(
   (
-    let $targetPlayerId := "1"
     let $db := doc("../xml/fortnite.xml")/fortniteDatabase
     for $e in $db/eliminationEvents/elimination[
       is_full_elimination = "true"
