@@ -120,6 +120,14 @@ The second outfit query reads from `v_outfit_match_results` and regroups rows by
 
 The XML file uses a relation-like structure rather than deeply nested objects. This keeps the data model close to the logical schema and makes the XQueries equivalent to the SQL queries.
 
+The XML model also includes the virtual tables required by Assignments 5-7 as derived sections:
+
+- `weaponEffectivenessView`
+- `playerRivalriesView`
+- `outfitMatchResultsView`
+
+These sections are populated from the same base records used in the SQL dump, so the XML validation file covers both the logical base tables and the analytical virtual-table outputs.
+
 Files:
 
 - `xml/fortnite.xml`
@@ -150,6 +158,29 @@ mysql -u root jc2504_fortnite < 02_insert_data.sql
 mysql -u root jc2504_fortnite < 03_create_views.sql
 mysql -u root jc2504_fortnite < 04_sample_queries.sql
 ```
+
+The convenience `full_dump.sql` sources all four files in the same order.
+
+On this XAMPP setup, MySQL is configured on port `3316`, so this command was used successfully from inside the `sql` directory:
+
+```bash
+mysql --user=root --host=127.0.0.1 --port=3316 --execute="source full_dump.sql"
+```
+
+## Answer Sheet Screenshot Checklist
+
+Use the answer sheet to show both code and results:
+
+- Assignment 1: conceptual UML diagram screenshot.
+- Assignment 2: logical UML/relational diagram screenshot.
+- Assignment 3: phpMyAdmin or MySQL screenshots showing database tables, primary keys, foreign keys, and constraints.
+- Assignment 5: `v_weapon_effectiveness` creation SQL, both sample SQL queries, and both query result screenshots.
+- Assignment 6: `v_player_rivalries` creation SQL, both sample SQL queries, and both query result screenshots.
+- Assignment 7: `v_outfit_match_results` creation SQL, both sample SQL queries, and both query result screenshots.
+- Assignment 8: XML and XSD snippets showing base tables plus the three virtual-table sections, with a validation success screenshot.
+- Assignment 9: the two Assignment 5 XQueries and result screenshots.
+- Assignment 10: the two Assignment 6 XQueries and result screenshots.
+- Assignment 11: the two Assignment 7 XQueries and result screenshots.
 
 ## How to Run in BaseX
 

@@ -28,14 +28,20 @@ subsequence(
     let $distanceFromEven := abs($winRate - 0.5)
     let $avgPlacement := avg(for $row in $mp return xs:decimal($row/placement))
     let $avgEliminations := avg(for $row in $mp return xs:decimal($row/eliminations))
+    let $playlistsSeen := string-join(
+      for $playlistName in distinct-values($p/playlist_name/string())
+      order by $playlistName
+      return $playlistName,
+      ", "
+    )
     order by $distanceFromEven ascending, $appearances descending, $outfitName
     return
       <outfit>
         <season>{$seasonName}</season>
-        <playlists_seen>{string-join(distinct-values($p/playlist_name/string()), ", ")}</playlists_seen>
         <outfit_name>{$outfitName}</outfit_name>
         <variant_name>{$variantName}</variant_name>
         <rarity>{$rarity}</rarity>
+        <playlists_seen>{$playlistsSeen}</playlists_seen>
         <appearances>{$appearances}</appearances>
         <wins>{$wins}</wins>
         <win_rate>{format-number($winRate, "0.0000")}</win_rate>

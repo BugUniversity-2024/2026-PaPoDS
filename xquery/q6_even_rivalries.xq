@@ -28,6 +28,12 @@ subsequence(
     ])
     let $encounters := count($e)
     let $balanceGap := abs($lowEliminatedHigh - $highEliminatedLow) div $encounters
+    let $latest := (
+      for $event in $e
+      let $latestMatch := $db/matches/match[@match_id = $event/@match_id]
+      order by string($latestMatch/started_at) descending, xs:integer($event/event_time_seconds) descending
+      return $event
+    )[1]
     where $encounters >= 2
     order by $balanceGap ascending, $encounters descending, $lowName, $highName
     return
@@ -39,6 +45,8 @@ subsequence(
         <high_eliminated_low_count>{$highEliminatedLow}</high_eliminated_low_count>
         <total_encounters>{$encounters}</total_encounters>
         <balance_gap>{format-number($balanceGap, "0.0000")}</balance_gap>
+        <latest_match_id>{string($latest/@match_id)}</latest_match_id>
+        <latest_event_time_seconds>{string($latest/event_time_seconds)}</latest_event_time_seconds>
       </rivalry>
   ),
   1,

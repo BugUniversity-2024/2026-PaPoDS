@@ -25,6 +25,7 @@ subsequence(
       $rarity := string($cosmetic/rarity)
     let $appearances := count($loadout)
     where $appearances >= 2
+    let $uniquePlayers := count(distinct-values($loadout/@player_id/string()))
     let $wins := count($mp[is_winner = "true"])
     let $winRate := $wins div $appearances
     let $avgPlacement := avg(for $row in $mp return xs:decimal($row/placement))
@@ -39,6 +40,7 @@ subsequence(
         <variant_name>{$variantName}</variant_name>
         <rarity>{$rarity}</rarity>
         <appearances>{$appearances}</appearances>
+        <unique_players>{$uniquePlayers}</unique_players>
         <wins>{$wins}</wins>
         <win_rate>{format-number($winRate, "0.0000")}</win_rate>
         <average_placement>{format-number($avgPlacement, "0.00")}</average_placement>

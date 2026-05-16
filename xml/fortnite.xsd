@@ -401,6 +401,89 @@
             </xs:sequence>
           </xs:complexType>
         </xs:element>
+
+        <xs:element name="weaponEffectivenessView">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="weaponEffectiveness" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="season_name" type="xs:string"/>
+                    <xs:element name="playlist_name" type="xs:string"/>
+                    <xs:element name="weapon_name" type="xs:string"/>
+                    <xs:element name="variant_name" type="xs:string"/>
+                    <xs:element name="rarity" type="xs:string"/>
+                    <xs:element name="total_eliminations" type="xs:nonNegativeInteger"/>
+                    <xs:element name="headshot_eliminations" type="xs:nonNegativeInteger"/>
+                    <xs:element name="headshot_rate" type="xs:decimal"/>
+                    <xs:element name="average_distance_m" type="xs:decimal"/>
+                    <xs:element name="unique_eliminators" type="xs:nonNegativeInteger"/>
+                    <xs:element name="matches_seen" type="xs:nonNegativeInteger"/>
+                  </xs:sequence>
+                  <xs:attribute name="season_id" type="xs:positiveInteger" use="required"/>
+                  <xs:attribute name="playlist_id" type="xs:positiveInteger" use="required"/>
+                  <xs:attribute name="item_variant_id" type="xs:positiveInteger" use="required"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="playerRivalriesView">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="playerRivalry" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="season_name" type="xs:string"/>
+                    <xs:element name="player_low_name" type="xs:string"/>
+                    <xs:element name="player_high_name" type="xs:string"/>
+                    <xs:element name="low_eliminated_high_count" type="xs:nonNegativeInteger"/>
+                    <xs:element name="high_eliminated_low_count" type="xs:nonNegativeInteger"/>
+                    <xs:element name="total_encounters" type="xs:nonNegativeInteger"/>
+                    <xs:element name="latest_match_id" type="xs:positiveInteger"/>
+                    <xs:element name="latest_event_time_seconds" type="xs:nonNegativeInteger"/>
+                    <xs:element name="latest_eliminator_id" type="xs:positiveInteger"/>
+                    <xs:element name="latest_eliminated_id" type="xs:positiveInteger"/>
+                    <xs:element name="balance_gap" type="xs:decimal"/>
+                  </xs:sequence>
+                  <xs:attribute name="season_id" type="xs:positiveInteger" use="required"/>
+                  <xs:attribute name="player_low_id" type="xs:positiveInteger" use="required"/>
+                  <xs:attribute name="player_high_id" type="xs:positiveInteger" use="required"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="outfitMatchResultsView">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="outfitMatchResult" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="season_name" type="xs:string"/>
+                    <xs:element name="playlist_name" type="xs:string"/>
+                    <xs:element name="outfit_name" type="xs:string"/>
+                    <xs:element name="variant_name" type="xs:string"/>
+                    <xs:element name="style_name" type="xs:string"/>
+                    <xs:element name="rarity" type="xs:string"/>
+                    <xs:element name="appearances" type="xs:nonNegativeInteger"/>
+                    <xs:element name="unique_players" type="xs:nonNegativeInteger"/>
+                    <xs:element name="wins" type="xs:nonNegativeInteger"/>
+                    <xs:element name="win_rate" type="xs:decimal"/>
+                    <xs:element name="average_placement" type="xs:decimal"/>
+                    <xs:element name="average_eliminations" type="xs:decimal"/>
+                    <xs:element name="average_damage_dealt" type="xs:decimal"/>
+                  </xs:sequence>
+                  <xs:attribute name="season_id" type="xs:positiveInteger" use="required"/>
+                  <xs:attribute name="playlist_id" type="xs:positiveInteger" use="required"/>
+                  <xs:attribute name="outfit_variant_id" type="xs:positiveInteger" use="required"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
       </xs:sequence>
     </xs:complexType>
   </xs:element>
