@@ -1,7 +1,16 @@
 @startuml
 title JC2504 Analytical Virtual Tables
+
+left to right direction
 hide circle
+hide methods
+
+skinparam shadowing false
 skinparam linetype ortho
+skinparam nodesep 70
+skinparam ranksep 60
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
 
 entity v_weapon_effectiveness {
   season_id
@@ -56,17 +65,34 @@ entity v_outfit_match_results {
   average_damage_dealt
 }
 
-entity elimination_events
-entity matches
-entity seasons
-entity playlists
-entity item_variants
-entity items
-entity players
-entity player_loadout_snapshots
-entity match_participants
-entity cosmetic_variants
-entity cosmetics
+package "Weapon View Sources" {
+  entity elimination_events
+  entity matches
+  entity seasons
+  entity playlists
+  entity item_variants
+  entity items
+}
+
+package "Rivalry View Sources" {
+  entity players
+  entity elimination_events_r
+  entity matches_r
+  entity seasons_r
+}
+
+package "Outfit View Sources" {
+  entity player_loadout_snapshots
+  entity match_participants
+  entity matches_o
+  entity seasons_o
+  entity playlists_o
+  entity cosmetic_variants
+  entity cosmetics
+}
+
+v_player_rivalries -[hidden]right- v_weapon_effectiveness
+v_weapon_effectiveness -[hidden]right- v_outfit_match_results
 
 elimination_events --> v_weapon_effectiveness
 matches --> v_weapon_effectiveness
@@ -75,16 +101,16 @@ playlists --> v_weapon_effectiveness
 item_variants --> v_weapon_effectiveness
 items --> v_weapon_effectiveness
 
-elimination_events --> v_player_rivalries
-matches --> v_player_rivalries
-seasons --> v_player_rivalries
+elimination_events_r --> v_player_rivalries
+matches_r --> v_player_rivalries
+seasons_r --> v_player_rivalries
 players --> v_player_rivalries
 
 player_loadout_snapshots --> v_outfit_match_results
 match_participants --> v_outfit_match_results
-matches --> v_outfit_match_results
-seasons --> v_outfit_match_results
-playlists --> v_outfit_match_results
+matches_o --> v_outfit_match_results
+seasons_o --> v_outfit_match_results
+playlists_o --> v_outfit_match_results
 cosmetic_variants --> v_outfit_match_results
 cosmetics --> v_outfit_match_results
 @enduml

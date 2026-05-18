@@ -1,231 +1,260 @@
 @startuml
 title JC2504 Fortnite Battle Royale Logical Design
+
+left to right direction
 hide circle
+
+skinparam shadowing false
 skinparam linetype ortho
+skinparam nodesep 60
+skinparam ranksep 60
+skinparam packageStyle rectangle
 
-entity seasons {
-  * season_id : INT <<PK>>
-  --
-  chapter_no : INT
-  season_no : INT
-  season_name : VARCHAR(80)
-  start_date : DATE
-  end_date : DATE
-  map_version : VARCHAR(40)
+package "Reference Tables" {
+  entity seasons {
+    * season_id : INT <<PK>>
+    --
+    chapter_no : INT
+    season_no : INT
+    season_name : VARCHAR(80)
+    start_date : DATE
+    end_date : DATE
+    map_version : VARCHAR(40)
+  }
+
+  entity playlists {
+    * playlist_id : INT <<PK>>
+    --
+    playlist_name : VARCHAR(80) <<UK>>
+    mode_name : ENUM
+    team_size : INT
+    build_enabled : BOOLEAN
+    ranked_enabled : BOOLEAN
+    max_players : INT
+  }
+
+  entity players {
+    * player_id : INT <<PK>>
+    --
+    display_name : VARCHAR(60) <<UK>>
+    region : VARCHAR(30)
+    account_level : INT
+    platform : ENUM
+    created_at : DATE
+  }
 }
 
-entity playlists {
-  * playlist_id : INT <<PK>>
-  --
-  playlist_name : VARCHAR(80) <<UK>>
-  mode_name : ENUM
-  team_size : INT
-  build_enabled : BOOLEAN
-  ranked_enabled : BOOLEAN
-  max_players : INT
+package "Match Core" {
+  entity matches {
+    * match_id : INT <<PK>>
+    --
+    season_id : INT <<FK>>
+    playlist_id : INT <<FK>>
+    started_at : DATETIME
+    ended_at : DATETIME
+    duration_seconds : INT
+    player_count : INT
+    storm_circle_count : INT
+    total_eliminations : INT
+    winning_team_id : INT <<FK>>
+  }
+
+  entity teams {
+    * team_id : INT <<PK>>
+    --
+    match_id : INT <<FK>>
+    team_number : INT
+    party_name : VARCHAR(80)
+    team_placement : INT
+    team_eliminations : INT
+    team_revives : INT
+    team_reboots : INT
+    team_materials_used : INT
+  }
+
+  entity match_participants {
+    * match_participant_id : INT <<PK>>
+    --
+    match_id : INT <<FK>>
+    player_id : INT <<FK>>
+    team_id : INT <<FK>>
+    placement : INT
+    is_winner : BOOLEAN
+    eliminations : INT
+    assists : INT
+    deaths : TINYINT
+    damage_dealt : INT
+    damage_taken : INT
+    accuracy_percent : DECIMAL
+    headshots : INT
+    revives : INT
+    distance_travelled_m : INT
+    survival_seconds : INT
+  }
 }
 
-entity players {
-  * player_id : INT <<PK>>
-  --
-  display_name : VARCHAR(60) <<UK>>
-  region : VARCHAR(30)
-  account_level : INT
-  platform : ENUM
-  created_at : DATE
+package "Cosmetics & Loadouts" {
+  entity cosmetics {
+    * cosmetic_id : INT <<PK>>
+    --
+    cosmetic_name : VARCHAR(80)
+    cosmetic_type : ENUM
+    rarity : ENUM
+    series_name : VARCHAR(80)
+    release_date : DATE
+  }
+
+  entity cosmetic_variants {
+    * cosmetic_variant_id : INT <<PK>>
+    --
+    cosmetic_id : INT <<FK>>
+    variant_name : VARCHAR(80)
+    style_name : VARCHAR(80)
+    primary_color : VARCHAR(30)
+    secondary_color : VARCHAR(30)
+    is_default : BOOLEAN
+  }
+
+  entity player_cosmetic_ownership {
+    * ownership_id : INT <<PK>>
+    --
+    player_id : INT <<FK>>
+    cosmetic_id : INT <<FK>>
+    unlock_source : ENUM
+    unlock_date : DATE
+    purchase_price_vbucks : INT
+    battle_pass_level : INT
+  }
+
+  entity player_loadout_snapshots {
+    * loadout_snapshot_id : INT <<PK>>
+    --
+    match_id : INT <<FK>>
+    player_id : INT <<FK>>
+    outfit_variant_id : INT <<FK>>
+    back_bling_variant_id : INT <<FK>>
+    pickaxe_variant_id : INT <<FK>>
+    glider_variant_id : INT <<FK>>
+    contrail_variant_id : INT <<FK>>
+    wrap_variant_id : INT <<FK>>
+    emote_variant_id : INT <<FK>>
+    snapshot_time : DATETIME
+  }
 }
 
-entity matches {
-  * match_id : INT <<PK>>
-  --
-  season_id : INT <<FK>>
-  playlist_id : INT <<FK>>
-  started_at : DATETIME
-  ended_at : DATETIME
-  duration_seconds : INT
-  player_count : INT
-  storm_circle_count : INT
-  total_eliminations : INT
-  winning_team_id : INT <<FK>>
+package "Items & Combat Events" {
+  entity items {
+    * item_id : INT <<PK>>
+    --
+    item_name : VARCHAR(80) <<UK>>
+    item_category : ENUM
+    base_description : VARCHAR(255)
+    is_combat_item : BOOLEAN
+    introduced_season_id : INT <<FK>>
+  }
+
+  entity item_variants {
+    * item_variant_id : INT <<PK>>
+    --
+    item_id : INT <<FK>>
+    variant_name : VARCHAR(80)
+    rarity : ENUM
+    damage : DECIMAL
+    fire_rate : DECIMAL
+    magazine_size : INT
+    reload_time_seconds : DECIMAL
+    effective_range_m : INT
+    special_mechanic : VARCHAR(120)
+  }
+
+  entity item_season_availability {
+    * availability_id : INT <<PK>>
+    --
+    season_id : INT <<FK>>
+    item_variant_id : INT <<FK>>
+    is_vaulted : BOOLEAN
+    available_from : DATE
+    available_to : DATE
+    loot_pool_type : ENUM
+  }
+
+  entity inventory_events {
+    * inventory_event_id : INT <<PK>>
+    --
+    match_id : INT <<FK>>
+    player_id : INT <<FK>>
+    item_variant_id : INT <<FK>>
+    event_time_seconds : INT
+    event_type : ENUM
+    source_type : ENUM
+    slot_number : INT
+    ammo_count : INT
+    quantity : INT
+    wood_amount : INT
+    stone_amount : INT
+    metal_amount : INT
+  }
+
+  entity elimination_events {
+    * elimination_id : INT <<PK>>
+    --
+    match_id : INT <<FK>>
+    eliminator_player_id : INT <<FK>>
+    eliminated_player_id : INT <<FK>>
+    assist_player_id : INT <<FK>>
+    item_variant_id : INT <<FK>>
+    event_time_seconds : INT
+    damage_cause : ENUM
+    distance_meters : DECIMAL
+    is_headshot : BOOLEAN
+    is_knockdown : BOOLEAN
+    is_full_elimination : BOOLEAN
+  }
 }
 
-entity teams {
-  * team_id : INT <<PK>>
-  --
-  match_id : INT <<FK>>
-  team_number : INT
-  party_name : VARCHAR(80)
-  team_placement : INT
-  team_eliminations : INT
-  team_revives : INT
-  team_reboots : INT
-  team_materials_used : INT
+package "Progression & Aggregates" {
+  entity player_rank_history {
+    * rank_history_id : INT <<PK>>
+    --
+    player_id : INT <<FK>>
+    season_id : INT <<FK>>
+    playlist_id : INT <<FK>>
+    match_id : INT <<FK>>
+    rank_tier : ENUM
+    division_no : INT
+    rating_before : INT
+    rating_after : INT
+    rating_change : INT
+  }
+
+  entity player_season_stats {
+    * season_stat_id : INT <<PK>>
+    --
+    player_id : INT <<FK>>
+    season_id : INT <<FK>>
+    playlist_id : INT <<FK>>
+    matches_played : INT
+    wins : INT
+    top10_finishes : INT
+    total_eliminations : INT
+    total_deaths : INT
+    average_placement : DECIMAL
+    win_rate : DECIMAL
+    kd_ratio : DECIMAL
+  }
 }
 
-entity match_participants {
-  * match_participant_id : INT <<PK>>
-  --
-  match_id : INT <<FK>>
-  player_id : INT <<FK>>
-  team_id : INT <<FK>>
-  placement : INT
-  is_winner : BOOLEAN
-  eliminations : INT
-  assists : INT
-  deaths : TINYINT
-  damage_dealt : INT
-  damage_taken : INT
-  accuracy_percent : DECIMAL
-  headshots : INT
-  revives : INT
-  distance_travelled_m : INT
-  survival_seconds : INT
-}
-
-entity cosmetics {
-  * cosmetic_id : INT <<PK>>
-  --
-  cosmetic_name : VARCHAR(80)
-  cosmetic_type : ENUM
-  rarity : ENUM
-  series_name : VARCHAR(80)
-  release_date : DATE
-}
-
-entity cosmetic_variants {
-  * cosmetic_variant_id : INT <<PK>>
-  --
-  cosmetic_id : INT <<FK>>
-  variant_name : VARCHAR(80)
-  style_name : VARCHAR(80)
-  primary_color : VARCHAR(30)
-  secondary_color : VARCHAR(30)
-  is_default : BOOLEAN
-}
-
-entity player_cosmetic_ownership {
-  * ownership_id : INT <<PK>>
-  --
-  player_id : INT <<FK>>
-  cosmetic_id : INT <<FK>>
-  unlock_source : ENUM
-  unlock_date : DATE
-  purchase_price_vbucks : INT
-  battle_pass_level : INT
-}
-
-entity player_loadout_snapshots {
-  * loadout_snapshot_id : INT <<PK>>
-  --
-  match_id : INT <<FK>>
-  player_id : INT <<FK>>
-  outfit_variant_id : INT <<FK>>
-  back_bling_variant_id : INT <<FK>>
-  pickaxe_variant_id : INT <<FK>>
-  glider_variant_id : INT <<FK>>
-  contrail_variant_id : INT <<FK>>
-  wrap_variant_id : INT <<FK>>
-  emote_variant_id : INT <<FK>>
-  snapshot_time : DATETIME
-}
-
-entity items {
-  * item_id : INT <<PK>>
-  --
-  item_name : VARCHAR(80) <<UK>>
-  item_category : ENUM
-  base_description : VARCHAR(255)
-  is_combat_item : BOOLEAN
-  introduced_season_id : INT <<FK>>
-}
-
-entity item_variants {
-  * item_variant_id : INT <<PK>>
-  --
-  item_id : INT <<FK>>
-  variant_name : VARCHAR(80)
-  rarity : ENUM
-  damage : DECIMAL
-  fire_rate : DECIMAL
-  magazine_size : INT
-  reload_time_seconds : DECIMAL
-  effective_range_m : INT
-  special_mechanic : VARCHAR(120)
-}
-
-entity item_season_availability {
-  * availability_id : INT <<PK>>
-  --
-  season_id : INT <<FK>>
-  item_variant_id : INT <<FK>>
-  is_vaulted : BOOLEAN
-  available_from : DATE
-  available_to : DATE
-  loot_pool_type : ENUM
-}
-
-entity inventory_events {
-  * inventory_event_id : INT <<PK>>
-  --
-  match_id : INT <<FK>>
-  player_id : INT <<FK>>
-  item_variant_id : INT <<FK>>
-  event_time_seconds : INT
-  event_type : ENUM
-  source_type : ENUM
-  slot_number : INT
-  ammo_count : INT
-  quantity : INT
-  wood_amount : INT
-  stone_amount : INT
-  metal_amount : INT
-}
-
-entity elimination_events {
-  * elimination_id : INT <<PK>>
-  --
-  match_id : INT <<FK>>
-  eliminator_player_id : INT <<FK>>
-  eliminated_player_id : INT <<FK>>
-  assist_player_id : INT <<FK>>
-  item_variant_id : INT <<FK>>
-  event_time_seconds : INT
-  damage_cause : ENUM
-  distance_meters : DECIMAL
-  is_headshot : BOOLEAN
-  is_knockdown : BOOLEAN
-  is_full_elimination : BOOLEAN
-}
-
-entity player_rank_history {
-  * rank_history_id : INT <<PK>>
-  --
-  player_id : INT <<FK>>
-  season_id : INT <<FK>>
-  playlist_id : INT <<FK>>
-  match_id : INT <<FK>>
-  rank_tier : ENUM
-  division_no : INT
-  rating_before : INT
-  rating_after : INT
-  rating_change : INT
-}
-
-entity player_season_stats {
-  * season_stat_id : INT <<PK>>
-  --
-  player_id : INT <<FK>>
-  season_id : INT <<FK>>
-  playlist_id : INT <<FK>>
-  matches_played : INT
-  wins : INT
-  top10_finishes : INT
-  total_eliminations : INT
-  total_deaths : INT
-  average_placement : DECIMAL
-  win_rate : DECIMAL
-  kd_ratio : DECIMAL
-}
+' Hidden constraints make the one-page layout stable.
+seasons -[hidden]right- playlists
+playlists -[hidden]right- players
+matches -[hidden]down- teams
+teams -[hidden]down- match_participants
+cosmetics -[hidden]down- cosmetic_variants
+cosmetic_variants -[hidden]down- player_loadout_snapshots
+items -[hidden]down- item_variants
+item_variants -[hidden]down- item_season_availability
+inventory_events -[hidden]down- elimination_events
+player_rank_history -[hidden]down- player_season_stats
 
 seasons ||--o{ matches
 playlists ||--o{ matches
@@ -233,7 +262,7 @@ matches ||--o{ teams
 matches ||--o{ match_participants
 teams ||--o{ match_participants
 players ||--o{ match_participants
-matches }o--|| teams : winning_team_id
+matches }o--|| teams
 
 cosmetics ||--o{ cosmetic_variants
 players ||--o{ player_cosmetic_ownership
@@ -252,9 +281,7 @@ players ||--o{ inventory_events
 item_variants ||--o{ inventory_events
 
 matches ||--o{ elimination_events
-players ||--o{ elimination_events : eliminator
-players ||--o{ elimination_events : eliminated
-players ||--o{ elimination_events : assist
+players ||--o{ elimination_events
 item_variants ||--o{ elimination_events
 
 players ||--o{ player_rank_history
