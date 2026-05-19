@@ -13,7 +13,7 @@ This folder contains a complete working draft for the JC2504 database coursework
 - `xml/fortnite.xsd`: XML validation schema.
 - `xquery/*.xq`: XQueries equivalent to the SQL sample queries.
 - `diagrams/*.puml`: PlantUML source for conceptual/logical/view diagrams.
-- `docs/answer_sheet_notes.md`: text notes that can be adapted into the answer sheet.
+- `docs/answer_sheet.tex`: final answer sheet in LaTeX.
 
 ## Run Order
 
@@ -36,4 +36,4 @@ The XML model includes the base logical tables and the three derived virtual-tab
 
 ## Note on Assignment 7
 
-The Assignment 7 brief repeats a rivalry query from Assignment 6. This project interprets that repeated line as an outfit-performance query: outfits whose win rate is closest to 50/50 with sample size greater than 2.
+Assignment 7 includes the required top outfits by win rate query. We also include one extra outfit-performance query that ranks outfits whose win rate is closest to 50/50 with sample size greater than 2.

@@ -1,0 +1,228 @@
+---
+title: JC2504 Fortnite Battle Royale Conceptual Design
+config:
+  layout: elk
+---
+erDiagram
+  direction LR
+  Player {
+    string player_id PK
+    string display_name
+    string region
+    string account_level
+    string platform
+    string created_at
+  }
+
+  Cosmetic {
+    string cosmetic_id PK
+    string cosmetic_name
+    string cosmetic_type
+    string rarity
+    string series_name
+    string release_date
+  }
+
+  CosmeticVariant {
+    string cosmetic_variant_id PK
+    string variant_name
+    string style_name
+    string primary_color
+    string secondary_color
+    string is_default
+  }
+
+  PlayerCosmeticOwnership {
+    string ownership_id PK
+    string unlock_source
+    string unlock_date
+    string purchase_price_vbucks
+    string battle_pass_level
+  }
+
+  PlayerLoadoutSnapshot {
+    string loadout_snapshot_id PK
+    string snapshot_time
+    string outfit_variant_id
+    string back_bling_variant_id
+    string pickaxe_variant_id
+    string glider_variant_id
+  }
+
+  Season {
+    string season_id PK
+    string chapter_no
+    string season_no
+    string season_name
+    string start_date
+    string end_date
+    string map_version
+  }
+
+  Playlist {
+    string playlist_id PK
+    string playlist_name
+    string mode_name
+    string team_size
+    string build_enabled
+    string ranked_enabled
+    string max_players
+  }
+
+  Match {
+    string match_id PK
+    string started_at
+    string ended_at
+    string duration_seconds
+    string player_count
+    string storm_circle_count
+    string total_eliminations
+  }
+
+  Team {
+    string team_id PK
+    string team_number
+    string party_name
+    string team_placement
+    string team_eliminations
+    string team_revives
+    string team_reboots
+    string team_materials_used
+  }
+
+  MatchParticipant {
+    string match_participant_id PK
+    string placement
+    string is_winner
+    string eliminations
+    string assists
+    string deaths
+    string damage_dealt
+    string damage_taken
+    string accuracy_percent
+    string survival_seconds
+  }
+
+  Item {
+    string item_id PK
+    string item_name
+    string item_category
+    string base_description
+    string is_combat_item
+    string introduced_season
+  }
+
+  ItemVariant {
+    string item_variant_id PK
+    string variant_name
+    string rarity
+    string damage
+    string fire_rate
+    string magazine_size
+    string reload_time_seconds
+    string effective_range_m
+  }
+
+  ItemSeasonAvailability {
+    string availability_id PK
+    string is_vaulted
+    string available_from
+    string available_to
+    string loot_pool_type
+  }
+
+  InventoryEvent {
+    string inventory_event_id PK
+    string event_time_seconds
+    string event_type
+    string source_type
+    string slot_number
+    string ammo_count
+    string quantity
+    string wood_amount
+  }
+
+  EliminationEvent {
+    string elimination_id PK
+    string event_time_seconds
+    string damage_cause
+    string distance_meters
+    string is_headshot
+    string is_knockdown
+    string is_full_elimination
+  }
+
+  PlayerRankHistory {
+    string rank_history_id PK
+    string rank_tier
+    string division_no
+    string rating_before
+    string rating_after
+    string rating_change
+  }
+
+  PlayerSeasonStats {
+    string season_stat_id PK
+    string matches_played
+    string wins
+    string top10_finishes
+    string total_eliminations
+    string total_deaths
+    string average_placement
+    string win_rate
+    string kd_ratio
+  }
+
+  Season ||--o{ Match : contains
+  Playlist ||--o{ Match : uses
+  Match ||--|{ Team : has
+  Match ||--|{ MatchParticipant : includes
+  Team ||--|{ MatchParticipant : has
+  Player ||--o{ MatchParticipant : joins
+  Cosmetic ||--|{ CosmeticVariant : has
+  Player ||--o{ PlayerCosmeticOwnership : owns
+  Cosmetic ||--o{ PlayerCosmeticOwnership : owned_as
+  Player ||--o{ PlayerLoadoutSnapshot : uses
+  Match ||--o{ PlayerLoadoutSnapshot : captures
+  CosmeticVariant ||--o{ PlayerLoadoutSnapshot : selected_in
+  Item ||--|{ ItemVariant : has
+  Season ||--o{ Item : introduces
+  Season ||--o{ ItemSeasonAvailability : defines
+  ItemVariant ||--o{ ItemSeasonAvailability : available_as
+  Match ||--o{ InventoryEvent : records
+  Player ||--o{ InventoryEvent : performs
+  ItemVariant ||--o{ InventoryEvent : involves
+  Match ||--o{ EliminationEvent : records
+  Player ||--o{ EliminationEvent : involves
+  ItemVariant |o--o{ EliminationEvent : caused_by
+  Player ||--o{ PlayerRankHistory : has
+  Season ||--o{ PlayerRankHistory : tracks
+  Playlist ||--o{ PlayerRankHistory : tracks
+  Match |o--o{ PlayerRankHistory : updates
+  Player ||--o{ PlayerSeasonStats : has
+  Season ||--o{ PlayerSeasonStats : summarizes
+  Playlist ||--o{ PlayerSeasonStats : summarizes
+
+  classDef reference fill:#F8FBFF,stroke:#4F81BD,stroke-width:2px,color:#1F1F1F;
+  classDef match fill:#F7FAFF,stroke:#2F5597,stroke-width:2px,color:#1F1F1F;
+  classDef cosmetics fill:#FCF8FF,stroke:#8064A2,stroke-width:2px,color:#1F1F1F;
+  classDef items fill:#F8FFF5,stroke:#70AD47,stroke-width:2px,color:#1F1F1F;
+  classDef combat fill:#FFFDF5,stroke:#D6B656,stroke-width:2px,color:#1F1F1F;
+  classDef progression fill:#FCF8FF,stroke:#8064A2,stroke-width:2px,color:#1F1F1F;
+  class Player reference
+  class Cosmetic cosmetics
+  class CosmeticVariant cosmetics
+  class PlayerCosmeticOwnership cosmetics
+  class PlayerLoadoutSnapshot cosmetics
+  class Season match
+  class Playlist match
+  class Match match
+  class Team match
+  class MatchParticipant match
+  class Item items
+  class ItemVariant items
+  class ItemSeasonAvailability items
+  class InventoryEvent items
+  class EliminationEvent combat
+  class PlayerRankHistory progression
+  class PlayerSeasonStats progression

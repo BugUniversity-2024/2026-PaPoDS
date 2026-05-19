@@ -105,9 +105,8 @@ WHERE appearances >= 2
 ORDER BY win_rate DESC, appearances DESC, average_placement ASC, outfit_name
 LIMIT 10;
 
--- Assignment 7, query 2:
--- The brief repeats the rivalry query from Assignment 6. For the outfit view,
--- this query finds outfits whose win rate is closest to 50/50, with sample size > 2.
+-- Assignment 7, extra query:
+-- Find outfits whose win rate is closest to 50/50, with sample size > 2.
 SELECT
   season_name,
   outfit_name,
