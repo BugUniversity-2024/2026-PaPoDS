@@ -234,15 +234,16 @@ The view links `player_loadout_snapshots` to `match_participants` with both `mat
 Sample SQL queries:
 
 - Top outfits by win rate, with minimum sample size 2.
-- Outfits whose win rate is closest to 50/50, with sample size greater than 2.
+- Optional extra: outfits whose win rate is closest to 50/50, with sample size greater than 2.
 
-Note: the brief repeats the rivalry wording for the second Assignment 7 query. Since Assignment 7 concerns outfit results, this project interprets the repeated line as an outfit-balance query using win rate closeness to 50/50.
+Note: the second query task in Assignment 7 was confirmed by the lecturer to be a mistake in the group assignment brief and will be ignored with no penalty. The optional extra query shown here is included only as additional evidence that the outfit result view can support further analysis.
 
 Screenshots to attach:
 
 - SQL used to create `v_outfit_match_results`.
-- Both Assignment 7 SQL queries from `sql/04_sample_queries.sql`.
-- Result table for both queries.
+- Assignment 7 Query 1 from `sql/04_sample_queries.sql`.
+- Result table for Assignment 7 Query 1.
+- Optional extra query and result, if space allows.
 
 ### Evidence Screenshots
 
@@ -259,6 +260,8 @@ Screenshots to attach:
 ![Assignment 7 query 1 phpMyAdmin result](../snapshots/A7_query1_phpmyadmin_result.png)
 
 **Assignment 7 Query 2 result**
+
+This screenshot is optional because the lecturer confirmed that Assignment 7's second query task is ignored with no penalty.
 
 ![Assignment 7 query 2 phpMyAdmin result](../snapshots/A7_query2_phpmyadmin_result.png)
 
@@ -449,6 +452,12 @@ Screenshots to attach:
 - The final answer sheet should include the full XQuery text.
 - BaseX result screenshot for each XQuery.
 
+### XQuery Text Placeholders
+
+Insert the full text of `xquery/q5_top_weapons_by_eliminations.xq` here.
+
+Insert the full text of `xquery/q5_top_weapons_by_headshot_rate.xq` here.
+
 ### Evidence Screenshots
 
 The screenshots below show the BaseX execution results for the XQueries that reproduce the Assignment 5 SQL view queries.
@@ -475,6 +484,12 @@ Screenshots to attach:
 - The final answer sheet should include the full XQuery text.
 - BaseX result screenshot for each XQuery.
 
+### XQuery Text Placeholders
+
+Insert the full text of `xquery/q6_top_rivals_for_player.xq` here.
+
+Insert the full text of `xquery/q6_even_rivalries.xq` here.
+
 ### Evidence Screenshots
 
 The screenshots below show the BaseX execution results for the XQueries that reproduce the Assignment 6 SQL view queries.
@@ -500,6 +515,12 @@ Screenshots to attach:
 
 - The final answer sheet should include the full XQuery text.
 - BaseX result screenshot for each XQuery.
+
+### XQuery Text Placeholders
+
+Insert the full text of `xquery/q7_top_outfits_by_win_rate.xq` here.
+
+Insert the full text of `xquery/q7_balanced_outfit_results.xq` here only if including the optional extra query.
 
 ### Evidence Screenshots
 
