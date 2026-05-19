@@ -10,6 +10,10 @@ Screenshot to attach:
 
 - Conceptual UML diagram generated from `diagrams/conceptual_design.puml`.
 
+### Evidence Screenshot
+
+![Conceptual UML design](../diagrams/conceptual_design.png)
+
 ## Assignment 2: Logical Design
 
 The logical design translates the conceptual entities into relational tables. Primary keys identify each entity, foreign keys enforce relationships, and unique constraints prevent duplicate natural records such as player display names, playlist names, player-match rows, and seasonal item availability rows.
@@ -25,6 +29,10 @@ Important mapping decisions:
 Screenshot to attach:
 
 - Logical design diagram generated from `diagrams/logical_design.puml`.
+
+### Evidence Screenshot
+
+![Logical relational design](../diagrams/logical_design.png)
 
 ## Assignment 3: MySQL Tables and Integrity Enhancement
 
@@ -260,13 +268,141 @@ XML file: `xml/fortnite.xml`
 
 Validation file: `xml/fortnite.xsd`
 
-The XML model uses a relation-like structure matching the logical schema. It contains the exact base records inserted by `sql/02_insert_data.sql` and includes derived sections for the three virtual tables:
+The XML model uses a relation-like structure that mirrors the logical database schema. The root element is `fortniteDatabase`; each base table is represented by a top-level collection element such as `players`, `matches`, `matchParticipants`, `itemVariants`, and `eliminationEvents`. Individual records are represented as child elements with primary-key and foreign-key values stored as attributes where this keeps references concise.
+
+The XML document contains the same base records inserted by `sql/02_insert_data.sql`, including:
+
+- 2 seasons.
+- 3 playlists.
+- 8 players.
+- 6 matches.
+- 28 teams.
+- 48 match participants.
+- 11 cosmetics and 11 cosmetic variants.
+- 8 items and 13 item variants.
+- 16 inventory events.
+- 35 elimination events.
+- Ranked history and seasonal aggregate statistics.
+
+The XML model also includes the three virtual tables created for Assignments 5-7 as derived XML sections:
 
 - `weaponEffectivenessView`
 - `playerRivalriesView`
 - `outfitMatchResultsView`
 
-These derived sections are populated from the same base records as the SQL views. The XML document validates successfully against `fortnite.xsd`.
+These derived sections are populated from the same base records as the SQL views, so the XML mirrors the SQL view results rather than inventing a separate data set. Their row counts match the SQL virtual tables:
+
+| XML derived section | SQL view | Rows |
+| --- | --- | ---: |
+| `weaponEffectivenessView` | `v_weapon_effectiveness` | 30 |
+| `playerRivalriesView` | `v_player_rivalries` | 24 |
+| `outfitMatchResultsView` | `v_outfit_match_results` | 30 |
+
+Representative base-table XML records:
+
+```xml
+<player player_id="1">
+  <display_name>NovaFox</display_name>
+  <region>EU</region>
+  <account_level>128</account_level>
+  <platform>PC</platform>
+  <created_at>2022-03-18</created_at>
+</player>
+
+<match match_id="1001" season_id="1" playlist_id="1" winning_team_id="101">
+  <started_at>2024-09-03T18:00:00</started_at>
+  <ended_at>2024-09-03T18:21:00</ended_at>
+  <duration_seconds>1260</duration_seconds>
+  <player_count>8</player_count>
+  <storm_circle_count>8</storm_circle_count>
+  <total_eliminations>7</total_eliminations>
+</match>
+```
+
+Representative virtual-table XML records:
+
+```xml
+<weaponEffectiveness season_id="1" playlist_id="2" item_variant_id="102">
+  <season_name>Chapter 5 Season 4: Absolute Doom</season_name>
+  <playlist_name>Duos Build Unranked</playlist_name>
+  <weapon_name>Assault Rifle</weapon_name>
+  <variant_name>Epic Assault Rifle</variant_name>
+  <rarity>Epic</rarity>
+  <total_eliminations>2</total_eliminations>
+  <headshot_eliminations>2</headshot_eliminations>
+  <headshot_rate>1.0000</headshot_rate>
+  <average_distance_m>67.25</average_distance_m>
+  <unique_eliminators>2</unique_eliminators>
+  <matches_seen>1</matches_seen>
+</weaponEffectiveness>
+
+<playerRivalry season_id="2" player_low_id="1" player_high_id="2">
+  <season_name>Chapter 6 Season 1: Hunters</season_name>
+  <player_low_name>NovaFox</player_low_name>
+  <player_high_name>RiftQueen</player_high_name>
+  <low_eliminated_high_count>1</low_eliminated_high_count>
+  <high_eliminated_low_count>1</high_eliminated_low_count>
+  <total_encounters>2</total_encounters>
+  <latest_match_id>1005</latest_match_id>
+  <latest_event_time_seconds>200</latest_event_time_seconds>
+  <latest_eliminator_id>1</latest_eliminator_id>
+  <latest_eliminated_id>2</latest_eliminated_id>
+  <balance_gap>0.0000</balance_gap>
+</playerRivalry>
+
+<outfitMatchResult season_id="2" playlist_id="3" outfit_variant_id="103">
+  <season_name>Chapter 6 Season 1: Hunters</season_name>
+  <playlist_name>Squads Zero Build Ranked</playlist_name>
+  <outfit_name>Lynx</outfit_name>
+  <variant_name>Black</variant_name>
+  <style_name>Black Lynx</style_name>
+  <rarity>Legendary</rarity>
+  <appearances>2</appearances>
+  <unique_players>2</unique_players>
+  <wins>1</wins>
+  <win_rate>0.5000</win_rate>
+  <average_placement>1.50</average_placement>
+  <average_eliminations>0.50</average_eliminations>
+  <average_damage_dealt>319.50</average_damage_dealt>
+</outfitMatchResult>
+```
+
+The XSD file defines both the base logical-table sections and the three derived view sections. For example, the derived view definitions include required key attributes and typed metric elements:
+
+```xml
+<xs:element name="weaponEffectivenessView">
+  <xs:complexType>
+    <xs:sequence>
+      <xs:element name="weaponEffectiveness" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="season_name" type="xs:string"/>
+            <xs:element name="playlist_name" type="xs:string"/>
+            <xs:element name="weapon_name" type="xs:string"/>
+            <xs:element name="total_eliminations" type="xs:nonNegativeInteger"/>
+            <xs:element name="headshot_rate" type="xs:decimal"/>
+          </xs:sequence>
+          <xs:attribute name="season_id" type="xs:positiveInteger" use="required"/>
+          <xs:attribute name="playlist_id" type="xs:positiveInteger" use="required"/>
+          <xs:attribute name="item_variant_id" type="xs:positiveInteger" use="required"/>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+</xs:element>
+```
+
+The XML document validates successfully against the schema with:
+
+```bash
+xmllint --noout --schema xml/fortnite.xsd xml/fortnite.xml
+```
+
+Expected validation output:
+
+```text
+xml/fortnite.xml validates
+```
 
 Screenshots to attach:
 
@@ -334,10 +470,10 @@ From the MySQL command line, run the convenience loader from inside the `sql` di
 mysql -u root < full_dump.sql
 ```
 
-On this XAMPP setup, MySQL is configured on port `3316`, so the verified command is:
+If your local MySQL instance uses a non-default port, pass it explicitly:
 
 ```bash
-mysql --user=root --host=127.0.0.1 --port=3316 --execute="source full_dump.sql"
+mysql --user=root --host=127.0.0.1 --port=PORT --execute="source full_dump.sql"
 ```
 
 BaseX run instructions:

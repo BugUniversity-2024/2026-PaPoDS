@@ -24,6 +24,13 @@ subsequence(
     let $encounters := count($e)
     let $targetElims := count($e[string(@eliminator_player_id) = $targetPlayerId])
     let $rivalElims := count($e[string(@eliminated_player_id) = $targetPlayerId])
+    let $latestEvent := (
+      for $event in $e
+      let $latestMatch := $db/matches/match[@match_id = $event/@match_id]
+      order by xs:dateTime(string($latestMatch/started_at)) descending,
+        xs:integer(string($event/event_time_seconds)) descending
+      return $event
+    )[1]
     order by $encounters descending, $rivalName
     return
       <rival>
@@ -34,6 +41,10 @@ subsequence(
         <target_eliminated_rival_count>{$targetElims}</target_eliminated_rival_count>
         <rival_eliminated_target_count>{$rivalElims}</rival_eliminated_target_count>
         <total_encounters>{$encounters}</total_encounters>
+        <latest_match_id>{string($latestEvent/@match_id)}</latest_match_id>
+        <latest_event_time_seconds>{string($latestEvent/event_time_seconds)}</latest_event_time_seconds>
+        <latest_eliminator_id>{string($latestEvent/@eliminator_player_id)}</latest_eliminator_id>
+        <latest_eliminated_id>{string($latestEvent/@eliminated_player_id)}</latest_eliminated_id>
       </rival>
   ),
   1,
