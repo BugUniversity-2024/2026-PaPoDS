@@ -46,6 +46,12 @@
   morestring=[b]"
 }
 
+\lstdefinelanguage{XML}{
+  morestring=[b]",
+  morecomment=[s]{<!--}{-->},
+  morekeywords={player,match,weaponEffectiveness,display_name,season_name,playlist_name}
+}
+
 \lstset{
   basicstyle=\ttfamily\small,
   breaklines=true,
@@ -168,7 +174,7 @@ Elimination events & 35 \\
 \end{tabular}
 \end{center}
 
-\imgfull{../snapshots/A12_mysql_full_dump_success.png}{Successful MySQL full dump execution}
+\imgfull{../snapshots/A12_mysql_summary_check.png}{Database object and record summary after loading the sample data}
 
 \section*{Assignment 5: Weapon Effectiveness Virtual Table}
 
