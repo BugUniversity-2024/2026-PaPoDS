@@ -446,8 +446,20 @@ These XQueries reproduce the two SQL queries for `v_weapon_effectiveness` using 
 
 Screenshots to attach:
 
-- Each XQuery.
-- Each BaseX result.
+- The final answer sheet should include the full XQuery text.
+- BaseX result screenshot for each XQuery.
+
+### Evidence Screenshots
+
+The screenshots below show the BaseX execution results for the XQueries that reproduce the Assignment 5 SQL view queries.
+
+**Top weapons by eliminations**
+
+![Q5 top weapons by eliminations result](../snapshots/A9_q5_top_weapons_by_eliminations_result.png)
+
+**Top weapons by headshot rate**
+
+![Q5 top weapons by headshot rate result](../snapshots/A9_q5_top_weapons_by_headshot_rate_result.png)
 
 ## Assignment 10: XQueries for Assignment 6
 
@@ -460,8 +472,20 @@ These XQueries reproduce the two SQL queries for `v_player_rivalries`, including
 
 Screenshots to attach:
 
-- Each XQuery.
-- Each BaseX result.
+- The final answer sheet should include the full XQuery text.
+- BaseX result screenshot for each XQuery.
+
+### Evidence Screenshots
+
+The screenshots below show the BaseX execution results for the XQueries that reproduce the Assignment 6 SQL view queries.
+
+**Top rivals for one player**
+
+![Q6 top rivals for player result](../snapshots/A10_q6_top_rivals_for_player_result.png)
+
+**Balanced rivalries**
+
+![Q6 even rivalries result](../snapshots/A10_q6_even_rivalries_result.png)
 
 ## Assignment 11: XQueries for Assignment 7
 
@@ -474,8 +498,20 @@ These XQueries reproduce the two SQL queries for `v_outfit_match_results`, inclu
 
 Screenshots to attach:
 
-- Each XQuery.
-- Each BaseX result.
+- The final answer sheet should include the full XQuery text.
+- BaseX result screenshot for each XQuery.
+
+### Evidence Screenshots
+
+The screenshots below show the BaseX execution results for the XQueries that reproduce the Assignment 7 SQL view queries.
+
+**Top outfits by win rate**
+
+![Q7 top outfits by win rate result](../snapshots/A11_q7_top_outfits_by_win_rate_result.png)
+
+**Balanced outfit results**
+
+![Q7 balanced outfit results](../snapshots/A11_q7_balanced_outfit_results.png)
 
 ## Assignment 12: Run and Test Instructions
 
