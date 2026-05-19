@@ -411,6 +411,30 @@ Screenshots to attach:
 - XSD snippets defining the base tables and virtual-table sections.
 - XML validation success screenshot.
 
+### Evidence Screenshots
+
+The screenshots below show representative parts of the XML and XSD files. The complete `xml/fortnite.xml` and `xml/fortnite.xsd` files are included in the submitted ZIP file, so the full records and schema definitions can be inspected directly.
+
+**Representative XML base records**
+
+![XML base records](../snapshots/A8_xml_base_records.png)
+
+**XML derived virtual-table sections**
+
+![XML derived virtual-table sections](../snapshots/A8_xml_derived_sections.png)
+
+**Representative XSD base-table definitions**
+
+![XSD base-table definitions](../snapshots/A8_xsd_base_sections.png)
+
+**XSD derived virtual-table definitions**
+
+![XSD derived virtual-table definitions](../snapshots/A8_xsd_derived_sections.png)
+
+**XML validation success**
+
+![XML validation success](../snapshots/A8_xml_validation_success.png)
+
 ## Assignment 9: XQueries for Assignment 5
 
 XQuery files:
