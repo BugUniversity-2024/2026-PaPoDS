@@ -124,7 +124,7 @@ Some mapping choices we used:
 
 \section*{Assignment 3: MySQL Tables and Integrity Enhancement}
 
-The MySQL schema is implemented in \texttt{sql/01\_create\_tables.sql}. The schema uses normal relational integrity features rather than only plain tables.
+The MySQL schema is implemented in \texttt{sql/01\_create\_tables.sql}. We used the usual relational integrity features in the table definitions.
 
 Integrity features used:
 
@@ -174,7 +174,7 @@ Elimination events & 35 \\
 \end{tabular}
 \end{center}
 
-\imgfull{../snapshots/A12_mysql_summary_check.png}{Database object and record summary after loading the sample data}
+\imgfull{../snapshots/A4_sample_record_counts.png}{Sample record counts after loading the SQL data}
 
 \section*{Assignment 5: Weapon Effectiveness Virtual Table}
 
@@ -267,7 +267,7 @@ The main query finds the top outfits by win rate with a minimum sample size of 2
   caption={Assignment 7 main sample SQL query}
 ]{../sql/04_sample_queries.sql}
 
-We also included one extra query that ranks outfits closest to an even 50/50 win rate. This is just additional analysis using the same outfit view.
+We also added one extra query that ranks outfits closest to an even 50/50 win rate. It uses the same outfit view.
 
 \lstinputlisting[
   language=MySQL,
@@ -283,7 +283,7 @@ We also included one extra query that ranks outfits closest to an even 50/50 win
 
 \section*{Assignment 8: XML Data Model and Validation}
 
-The XML data model is stored in \texttt{xml/fortnite.xml}, and the validation schema is stored in \texttt{xml/fortnite.xsd}. The XML follows the logical database design closely: each base table is represented by a top-level collection, and each row is represented by a child element. This XML was written from the logical schema and sample records, rather than exported directly from phpMyAdmin.
+The XML data model is stored in \texttt{xml/fortnite.xml}, and the validation schema is stored in \texttt{xml/fortnite.xsd}. The XML follows the logical database design: each base table is represented by a top-level collection, and each row is represented by a child element. We wrote the XML from the logical schema and sample records, not from a direct phpMyAdmin export.
 
 The XML file contains the same base records as the MySQL insert file. It also includes the three derived sections for the virtual tables:
 
@@ -346,7 +346,7 @@ XML section & SQL view & Rows \\
 
 \subsection*{Validation}
 
-The XML file validates successfully against the XSD:
+The XML file validates against the XSD:
 
 \begin{lstlisting}[language=bash, caption={XML validation command}]
 xmllint --noout --schema xml/fortnite.xsd xml/fortnite.xml
@@ -366,7 +366,7 @@ xml/fortnite.xml validates
 
 \section*{Assignment 9: XQueries for Assignment 5}
 
-These XQueries reproduce the two SQL queries from Assignment 5 using the XML data model. The result screenshots show the queries running in BaseX against the submitted \texttt{xml/fortnite.xml} file.
+These XQueries match the two SQL queries from Assignment 5 using the XML data model. The result screenshots show the queries running in BaseX against \texttt{xml/fortnite.xml}.
 
 \subsection*{Top Weapons by Eliminations}
 
@@ -388,7 +388,7 @@ These XQueries reproduce the two SQL queries from Assignment 5 using the XML dat
 
 \section*{Assignment 10: XQueries for Assignment 6}
 
-These XQueries reproduce the two SQL queries from Assignment 6. They normalise player pairs, count encounters, and include latest interaction details. The result screenshots show the queries running in BaseX against the submitted \texttt{xml/fortnite.xml} file.
+These XQueries match the two SQL queries from Assignment 6. They normalise player pairs, count encounters, and include the latest interaction details. The result screenshots show the queries running in BaseX against \texttt{xml/fortnite.xml}.
 
 \subsection*{Top Rivals for One Player}
 
@@ -410,7 +410,7 @@ These XQueries reproduce the two SQL queries from Assignment 6. They normalise p
 
 \section*{Assignment 11: XQueries for Assignment 7}
 
-The main XQuery reproduces the top outfits by win rate query from Assignment 7. We also include the optional balanced outfit analysis query, using the same XML data model. The result screenshots show the queries running in BaseX against the submitted \texttt{xml/fortnite.xml} file.
+The main XQuery matches the top outfits by win rate query from Assignment 7. We also include the optional balanced outfit analysis query using the same XML data model. The result screenshots show the queries running in BaseX against \texttt{xml/fortnite.xml}.
 
 \subsection*{Top Outfits by Win Rate}
 
