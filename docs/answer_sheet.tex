@@ -1,0 +1,472 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\renewcommand{\arraystretch}{1.15}
+
+\definecolor{codebg}{RGB}{248,248,248}
+\definecolor{codeframe}{RGB}{220,220,220}
+\definecolor{keywordblue}{RGB}{0,70,140}
+\definecolor{commentgray}{RGB}{90,90,90}
+
+\lstdefinelanguage{MySQL}[]{SQL}{
+  morekeywords={
+    BOOLEAN,DATETIME,ENGINE,InnoDB,CASCADE,CHECK,ENUM,VIEW,TRUE,FALSE,
+    LEAST,GREATEST,ROUND,LIMIT,GROUP_CONCAT,SEPARATOR
+  }
+}
+
+\lstdefinelanguage{XQuery}{
+  morekeywords={
+    xquery,version,let,for,in,where,group,by,return,order,descending,
+    ascending,if,then,else,and,or,div,subsequence,doc,count,avg,
+    distinct-values,string,format-number
+  },
+  sensitive=true,
+  morecomment=[n]{(:}{:)},
+  morestring=[b]"
+}
+
+\lstdefinelanguage{bash}{
+  morekeywords={mysql,xmllint,source},
+  sensitive=true,
+  morecomment=[l]{\#},
+  morestring=[b]"
+}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  frame=single,
+  rulecolor=\color{codeframe},
+  backgroundcolor=\color{codebg},
+  keywordstyle=\color{keywordblue}\bfseries,
+  commentstyle=\color{commentgray},
+  numbers=left,
+  numberstyle=\tiny\color{commentgray},
+  xleftmargin=1.5em,
+  framexleftmargin=1.2em
+}
+
+\newcommand{\imgfull}[2]{
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,height=0.82\textheight,keepaspectratio]{#1}
+    \caption{#2}
+  \end{figure}
+}
+
+\newcommand{\imgtall}[2]{
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,height=0.9\textheight,keepaspectratio]{#1}
+    \caption{#2}
+  \end{figure}
+}
+
+\title{\textbf{JC2504 Fortnite Battle Royale Database Coursework}}
+\author{
+  Programme: \underline{\hspace{3cm}}
+  \quad
+  Group No.: \underline{\hspace{3cm}}
+}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Assignment 1: Conceptual Design}
+
+Our conceptual design models the main parts of Fortnite Battle Royale gameplay: players, seasons, playlists, matches, teams, match performance, cosmetics, item variants, inventory events, eliminations, ranked history, and seasonal statistics.
+
+Each entity has at least four attributes. The design covers character personalisation, match metadata, per-match performance, item and variation catalogues, loot and inventory events, player eliminations, team structure, unlocks, ranked progression, and longer-term player statistics.
+
+\imgtall{../diagrams/conceptual_design.png}{Conceptual UML design}
+
+\section*{Assignment 2: Logical Design}
+
+The logical design translates the conceptual model into relational tables. Primary keys identify each record, foreign keys enforce relationships, and unique constraints prevent duplicate natural records such as player names, playlist names, player-match participation rows, and seasonal item availability rows.
+
+Some mapping choices we used:
+
+\begin{itemize}
+  \item \texttt{match\_participants} resolves the many-to-many relationship between players and matches.
+  \item \texttt{teams} are match-specific because team membership changes from match to match.
+  \item \texttt{player\_loadout\_snapshots} stores equipped cosmetics at match time, so outfit analysis is based on historical match data.
+  \item \texttt{elimination\_events} stores the eliminator, eliminated player, optional assistant, item used, time, cause, and whether the event was a full elimination.
+  \item \texttt{item\_season\_availability} separates the item catalogue from seasonal vaulting and loot-pool state.
+\end{itemize}
+
+\imgtall{../diagrams/logical_design.png}{Logical relational design}
+
+\section*{Assignment 3: MySQL Tables and Integrity Enhancement}
+
+The MySQL schema is implemented in \texttt{sql/01\_create\_tables.sql}. The schema uses normal relational integrity features rather than only plain tables.
+
+Integrity features used:
+
+\begin{itemize}
+  \item Primary keys on every table.
+  \item Foreign keys between related tables.
+  \item \texttt{ON DELETE} and \texttt{ON UPDATE} actions where they are useful.
+  \item Unique constraints for natural duplicates, such as player display names and playlist names.
+  \item \texttt{ENUM} domains for controlled categories such as playlist mode, cosmetic type, rarity, and event type.
+  \item \texttt{CHECK} constraints for valid numeric ranges, dates, placement values, and rates.
+  \item Indexes on common elimination lookup columns.
+\end{itemize}
+
+\imgfull{../snapshots/A3_phpmyadmin_table_list.png}{phpMyAdmin table list}
+\imgfull{../snapshots/A3_players_structure.png}{Players table structure}
+\imgfull{../snapshots/A3_matches_structure.png}{Matches table structure}
+\imgfull{../snapshots/A3_match_participants_structure.png}{Match participants table structure}
+\imgfull{../snapshots/A3_elimination_events_structure.png}{Elimination events table structure}
+\imgfull{../snapshots/A3_player_loadout_snapshots_structure.png}{Player loadout snapshots table structure}
+\imgfull{../snapshots/A3_item_variants_structure.png}{Item variants table structure}
+\imgfull{../snapshots/A3_cosmetic_variants_structure.png}{Cosmetic variants table structure}
+
+\section*{Assignment 4: Sample Records}
+
+The sample records are inserted by \texttt{sql/02\_insert\_data.sql}. The same records are also included in \texttt{sql/full\_dump.sql}, which runs the table creation, inserts, views, and sample queries in one order.
+
+The dataset contains enough data to run the required view queries:
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Record type & Count \\
+\midrule
+Seasons & 2 \\
+Playlists & 3 \\
+Players & 8 \\
+Matches & 6 \\
+Teams & 28 \\
+Match participants & 48 \\
+Cosmetics & 11 \\
+Cosmetic variants & 11 \\
+Items & 8 \\
+Item variants & 13 \\
+Inventory events & 16 \\
+Elimination events & 35 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\imgfull{../snapshots/A12_mysql_full_dump_success.png}{Successful MySQL full dump execution}
+
+\section*{Assignment 5: Weapon Effectiveness Virtual Table}
+
+The view for this task is \texttt{v\_weapon\_effectiveness}. It summarises weapon performance by season, playlist, and weapon variant.
+
+The view includes:
+
+\begin{itemize}
+  \item Weapon identity: weapon name, variant name, and rarity.
+  \item Usage and performance: total eliminations, headshot eliminations, headshot rate, average distance, unique eliminators, and matches seen.
+  \item Only full eliminations caused by items in the \texttt{Weapon} category.
+\end{itemize}
+
+\subsection*{SQL View Definition}
+
+\lstinputlisting[
+  language=MySQL,
+  firstline=7,
+  lastline=45,
+  caption={SQL for v\_weapon\_effectiveness}
+]{../sql/03_create_views.sql}
+
+\subsection*{Sample Queries}
+
+\lstinputlisting[
+  language=MySQL,
+  firstline=3,
+  lastline=39,
+  caption={Assignment 5 sample SQL queries}
+]{../sql/04_sample_queries.sql}
+
+\imgfull{../snapshots/A5_A7_phpmyadmin_views_list.png}{phpMyAdmin virtual table list}
+\imgfull{../snapshots/A5_show_create_view_weapon.png}{SHOW CREATE VIEW for weapon effectiveness}
+\imgfull{../snapshots/A5_v_weapon_effectiveness_browse.png}{Browse result for weapon effectiveness}
+\imgfull{../snapshots/A5_query1_phpmyadmin_result.png}{Assignment 5 query 1 result}
+\imgfull{../snapshots/A5_query2_phpmyadmin_result.png}{Assignment 5 query 2 result}
+
+\section*{Assignment 6: Player Rivalries Virtual Table}
+
+The view for this task is \texttt{v\_player\_rivalries}. It aggregates full elimination events into one row per season and player pair.
+
+The player pair is normalised with the lower and higher player IDs, so the same two players do not appear twice in opposite orders. The view includes how many times each side eliminated the other, total encounters, a latest interaction indicator, and a balance gap used for finding even rivalries.
+
+\subsection*{SQL View Definition}
+
+\lstinputlisting[
+  language=MySQL,
+  firstline=47,
+  lastline=186,
+  caption={SQL for v\_player\_rivalries}
+]{../sql/03_create_views.sql}
+
+\subsection*{Sample Queries}
+
+\lstinputlisting[
+  language=MySQL,
+  firstline=41,
+  lastline=86,
+  caption={Assignment 6 sample SQL queries}
+]{../sql/04_sample_queries.sql}
+
+\imgfull{../snapshots/A6_show_create_view_rivalries.png}{SHOW CREATE VIEW for player rivalries}
+\imgfull{../snapshots/A6_v_player_rivalries_browse.png}{Browse result for player rivalries}
+\imgfull{../snapshots/A6_query1_phpmyadmin_result.png}{Assignment 6 query 1 result}
+\imgfull{../snapshots/A6_query2_phpmyadmin_result.png}{Assignment 6 query 2 result}
+
+\section*{Assignment 7: Outfit Match Results Virtual Table}
+
+The view for this task is \texttt{v\_outfit\_match\_results}. It links the outfit equipped by a player to the player's match result.
+
+The aggregation level is season, playlist, and outfit variant. The view includes outfit identity, appearances, unique players, wins, win rate, average placement, average eliminations, and average damage dealt.
+
+\subsection*{SQL View Definition}
+
+\lstinputlisting[
+  language=MySQL,
+  firstline=188,
+  lastline=230,
+  caption={SQL for v\_outfit\_match\_results}
+]{../sql/03_create_views.sql}
+
+\subsection*{Sample Query}
+
+The main query finds the top outfits by win rate with a minimum sample size of 2.
+
+\lstinputlisting[
+  language=MySQL,
+  firstline=88,
+  lastline=106,
+  caption={Assignment 7 main sample SQL query}
+]{../sql/04_sample_queries.sql}
+
+We also included one extra query that ranks outfits closest to an even 50/50 win rate. This is just additional analysis using the same outfit view.
+
+\lstinputlisting[
+  language=MySQL,
+  firstline=108,
+  lastline=133,
+  caption={Optional balanced outfit analysis query}
+]{../sql/04_sample_queries.sql}
+
+\imgfull{../snapshots/A7_show_create_view_outfit.png}{SHOW CREATE VIEW for outfit match results}
+\imgfull{../snapshots/A7_v_outfit_match_results_browse.png}{Browse result for outfit match results}
+\imgfull{../snapshots/A7_query1_phpmyadmin_result.png}{Assignment 7 query 1 result}
+\imgfull{../snapshots/A7_query2_phpmyadmin_result.png}{Optional balanced outfit query result}
+
+\section*{Assignment 8: XML Data Model and Validation}
+
+The XML data model is stored in \texttt{xml/fortnite.xml}, and the validation schema is stored in \texttt{xml/fortnite.xsd}. The XML follows the logical database design closely: each base table is represented by a top-level collection, and each row is represented by a child element.
+
+The XML file contains the same base records as the MySQL insert file. It also includes the three derived sections for the virtual tables:
+
+\begin{itemize}
+  \item \texttt{weaponEffectivenessView}
+  \item \texttt{playerRivalriesView}
+  \item \texttt{outfitMatchResultsView}
+\end{itemize}
+
+These derived XML sections are populated from the same data used by the SQL views.
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+XML section & SQL view & Rows \\
+\midrule
+\texttt{weaponEffectivenessView} & \texttt{v\_weapon\_effectiveness} & 30 \\
+\texttt{playerRivalriesView} & \texttt{v\_player\_rivalries} & 24 \\
+\texttt{outfitMatchResultsView} & \texttt{v\_outfit\_match\_results} & 30 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Representative XML Records}
+
+\begin{lstlisting}[language=XML, caption={Representative base-table XML records}]
+<player player_id="1">
+  <display_name>NovaFox</display_name>
+  <region>EU</region>
+  <account_level>128</account_level>
+  <platform>PC</platform>
+  <created_at>2022-03-18</created_at>
+</player>
+
+<match match_id="1001" season_id="1" playlist_id="1" winning_team_id="101">
+  <started_at>2024-09-03T18:00:00</started_at>
+  <ended_at>2024-09-03T18:21:00</ended_at>
+  <duration_seconds>1260</duration_seconds>
+  <player_count>8</player_count>
+  <storm_circle_count>8</storm_circle_count>
+  <total_eliminations>7</total_eliminations>
+</match>
+\end{lstlisting}
+
+\begin{lstlisting}[language=XML, caption={Representative derived XML record}]
+<weaponEffectiveness season_id="1" playlist_id="2" item_variant_id="102">
+  <season_name>Chapter 5 Season 4: Absolute Doom</season_name>
+  <playlist_name>Duos Build Unranked</playlist_name>
+  <weapon_name>Assault Rifle</weapon_name>
+  <variant_name>Epic Assault Rifle</variant_name>
+  <rarity>Epic</rarity>
+  <total_eliminations>2</total_eliminations>
+  <headshot_eliminations>2</headshot_eliminations>
+  <headshot_rate>1.0000</headshot_rate>
+  <average_distance_m>67.25</average_distance_m>
+  <unique_eliminators>2</unique_eliminators>
+  <matches_seen>1</matches_seen>
+</weaponEffectiveness>
+\end{lstlisting}
+
+\subsection*{Validation}
+
+The XML file validates successfully against the XSD:
+
+\begin{lstlisting}[language=bash, caption={XML validation command}]
+xmllint --noout --schema xml/fortnite.xsd xml/fortnite.xml
+\end{lstlisting}
+
+Expected output:
+
+\begin{lstlisting}
+xml/fortnite.xml validates
+\end{lstlisting}
+
+\imgfull{../snapshots/A8_xml_base_records.png}{Representative XML base records}
+\imgfull{../snapshots/A8_xml_derived_sections.png}{XML derived virtual-table sections}
+\imgfull{../snapshots/A8_xsd_base_sections.png}{Representative XSD base-table definitions}
+\imgfull{../snapshots/A8_xsd_derived_sections.png}{XSD derived virtual-table definitions}
+\imgfull{../snapshots/A8_xml_validation_success.png}{XML validation success}
+
+\section*{Assignment 9: XQueries for Assignment 5}
+
+These XQueries reproduce the two SQL queries from Assignment 5 using the XML data model.
+
+\subsection*{Top Weapons by Eliminations}
+
+\lstinputlisting[
+  language=XQuery,
+  caption={q5\_top\_weapons\_by\_eliminations.xq}
+]{../xquery/q5_top_weapons_by_eliminations.xq}
+
+\imgfull{../snapshots/A9_q5_top_weapons_by_eliminations_result.png}{BaseX result for top weapons by eliminations}
+
+\subsection*{Top Weapons by Headshot Rate}
+
+\lstinputlisting[
+  language=XQuery,
+  caption={q5\_top\_weapons\_by\_headshot\_rate.xq}
+]{../xquery/q5_top_weapons_by_headshot_rate.xq}
+
+\imgfull{../snapshots/A9_q5_top_weapons_by_headshot_rate_result.png}{BaseX result for top weapons by headshot rate}
+
+\section*{Assignment 10: XQueries for Assignment 6}
+
+These XQueries reproduce the two SQL queries from Assignment 6. They normalise player pairs, count encounters, and include latest interaction details.
+
+\subsection*{Top Rivals for One Player}
+
+\lstinputlisting[
+  language=XQuery,
+  caption={q6\_top\_rivals\_for\_player.xq}
+]{../xquery/q6_top_rivals_for_player.xq}
+
+\imgfull{../snapshots/A10_q6_top_rivals_for_player_result.png}{BaseX result for top rivals for one player}
+
+\subsection*{Most Even Rivalries}
+
+\lstinputlisting[
+  language=XQuery,
+  caption={q6\_even\_rivalries.xq}
+]{../xquery/q6_even_rivalries.xq}
+
+\imgfull{../snapshots/A10_q6_even_rivalries_result.png}{BaseX result for even rivalries}
+
+\section*{Assignment 11: XQueries for Assignment 7}
+
+The main XQuery reproduces the top outfits by win rate query from Assignment 7. We also include the optional balanced outfit analysis query, using the same XML data model.
+
+\subsection*{Top Outfits by Win Rate}
+
+\lstinputlisting[
+  language=XQuery,
+  caption={q7\_top\_outfits\_by\_win\_rate.xq}
+]{../xquery/q7_top_outfits_by_win_rate.xq}
+
+\imgfull{../snapshots/A11_q7_top_outfits_by_win_rate_result.png}{BaseX result for top outfits by win rate}
+
+\subsection*{Optional Balanced Outfit Analysis}
+
+\lstinputlisting[
+  language=XQuery,
+  caption={q7\_balanced\_outfit\_results.xq}
+]{../xquery/q7_balanced_outfit_results.xq}
+
+\imgfull{../snapshots/A11_q7_balanced_outfit_results.png}{BaseX result for balanced outfit analysis}
+
+\section*{Assignment 12: Run and Test Instructions}
+
+The project can be run through XAMPP/MySQL and BaseX. The SQL files should be executed in this order:
+
+\begin{lstlisting}[language=MySQL, caption={SQL run order}]
+01_create_tables.sql
+02_insert_data.sql
+03_create_views.sql
+04_sample_queries.sql
+\end{lstlisting}
+
+The convenience loader can also be run from inside the \texttt{sql} directory:
+
+\begin{lstlisting}[language=bash, caption={Convenience loader}]
+mysql -u root < full_dump.sql
+\end{lstlisting}
+
+If MySQL is using a non-default port, the port can be supplied explicitly:
+
+\begin{lstlisting}[language=bash, caption={MySQL command with explicit port}]
+mysql --user=root --host=127.0.0.1 --port=PORT --execute="source full_dump.sql"
+\end{lstlisting}
+
+For BaseX, the query files should be run from the \texttt{xquery} directory so that this relative path resolves correctly:
+
+\begin{lstlisting}[language=XQuery, caption={XML path used by the XQuery files}]
+doc("../xml/fortnite.xml")
+\end{lstlisting}
+
+\imgfull{../snapshots/A12_mysql_full_dump_success.png}{MySQL full dump success}
+\imgfull{../snapshots/A12_mysql_summary_check.png}{Database object and view row-count summary}
+
+\section*{Submitted Files}
+
+The submitted ZIP should include the answer sheet and the working files:
+
+\begin{itemize}
+  \item \texttt{sql/}
+  \item \texttt{xml/}
+  \item \texttt{xquery/}
+  \item \texttt{diagrams/}
+  \item \texttt{snapshots/}
+  \item \texttt{README.md}
+\end{itemize}
+
+\end{document}

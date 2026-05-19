@@ -236,7 +236,7 @@ Sample SQL queries:
 - Top outfits by win rate, with minimum sample size 2.
 - Optional extra: outfits whose win rate is closest to 50/50, with sample size greater than 2.
 
-Note: the second query task in Assignment 7 was confirmed by the lecturer to be a mistake in the group assignment brief and will be ignored with no penalty. The optional extra query shown here is included only as additional evidence that the outfit result view can support further analysis.
+The optional extra query is included to show that the outfit result view can also support balanced win-rate analysis across outfits.
 
 Screenshots to attach:
 
@@ -261,7 +261,7 @@ Screenshots to attach:
 
 **Assignment 7 Query 2 result**
 
-This screenshot is optional because the lecturer confirmed that Assignment 7's second query task is ignored with no penalty.
+This screenshot is optional extra evidence for the balanced outfit analysis query.
 
 ![Assignment 7 query 2 phpMyAdmin result](../snapshots/A7_query2_phpmyadmin_result.png)
 
