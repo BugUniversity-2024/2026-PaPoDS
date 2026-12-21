@@ -1,0 +1,243 @@
+@startuml
+title JC2504 Fortnite Battle Royale Conceptual Design
+
+left to right direction
+hide circle
+hide methods
+
+skinparam shadowing false
+skinparam linetype ortho
+skinparam nodesep 55
+skinparam ranksep 55
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+
+package "Player & Cosmetics" {
+  class Player {
+    +player_id
+    display_name
+    region
+    account_level
+    platform
+    created_at
+  }
+
+  class Cosmetic {
+    +cosmetic_id
+    cosmetic_name
+    cosmetic_type
+    rarity
+    series_name
+    release_date
+  }
+
+  class CosmeticVariant {
+    +cosmetic_variant_id
+    variant_name
+    style_name
+    primary_color
+    secondary_color
+    is_default
+  }
+
+  class PlayerCosmeticOwnership {
+    +ownership_id
+    unlock_source
+    unlock_date
+    purchase_price_vbucks
+    battle_pass_level
+  }
+
+  class PlayerLoadoutSnapshot {
+    +loadout_snapshot_id
+    snapshot_time
+    outfit_variant_id
+    back_bling_variant_id
+    pickaxe_variant_id
+    glider_variant_id
+  }
+}
+
+package "Match Session" {
+  class Season {
+    +season_id
+    chapter_no
+    season_no
+    season_name
+    start_date
+    end_date
+    map_version
+  }
+
+  class Playlist {
+    +playlist_id
+    playlist_name
+    mode_name
+    team_size
+    build_enabled
+    ranked_enabled
+    max_players
+  }
+
+  class Match {
+    +match_id
+    started_at
+    ended_at
+    duration_seconds
+    player_count
+    storm_circle_count
+    total_eliminations
+  }
+
+  class Team {
+    +team_id
+    team_number
+    party_name
+    team_placement
+    team_eliminations
+    team_revives
+    team_reboots
+    team_materials_used
+  }
+
+  class MatchParticipant {
+    +match_participant_id
+    placement
+    is_winner
+    eliminations
+    assists
+    deaths
+    damage_dealt
+    damage_taken
+    accuracy_percent
+    survival_seconds
+  }
+}
+
+package "Items & Combat" {
+  class Item {
+    +item_id
+    item_name
+    item_category
+    base_description
+    is_combat_item
+    introduced_season
+  }
+
+  class ItemVariant {
+    +item_variant_id
+    variant_name
+    rarity
+    damage
+    fire_rate
+    magazine_size
+    reload_time_seconds
+    effective_range_m
+  }
+
+  class ItemSeasonAvailability {
+    +availability_id
+    is_vaulted
+    available_from
+    available_to
+    loot_pool_type
+  }
+
+  class InventoryEvent {
+    +inventory_event_id
+    event_time_seconds
+    event_type
+    source_type
+    slot_number
+    ammo_count
+    quantity
+    wood_amount
+  }
+
+  class EliminationEvent {
+    +elimination_id
+    event_time_seconds
+    damage_cause
+    distance_meters
+    is_headshot
+    is_knockdown
+    is_full_elimination
+  }
+}
+
+package "Progression" {
+  class PlayerRankHistory {
+    +rank_history_id
+    rank_tier
+    division_no
+    rating_before
+    rating_after
+    rating_change
+  }
+
+  class PlayerSeasonStats {
+    +season_stat_id
+    matches_played
+    wins
+    top10_finishes
+    total_eliminations
+    total_deaths
+    average_placement
+    win_rate
+    kd_ratio
+  }
+}
+
+' Layout anchors keep the single diagram readable.
+Player -[hidden]down- PlayerCosmeticOwnership
+PlayerCosmeticOwnership -[hidden]down- PlayerLoadoutSnapshot
+Cosmetic -[hidden]down- CosmeticVariant
+Season -[hidden]down- Match
+Playlist -[hidden]down- Match
+Match -[hidden]down- Team
+Team -[hidden]down- MatchParticipant
+Item -[hidden]down- ItemVariant
+ItemVariant -[hidden]down- ItemSeasonAvailability
+InventoryEvent -[hidden]down- EliminationEvent
+
+Season "1" -- "0..*" Match
+Playlist "1" -- "0..*" Match
+Match "1" -- "1..*" Team
+Match "1" -- "1..*" MatchParticipant
+Team "1" -- "1..*" MatchParticipant
+Player "1" -- "0..*" MatchParticipant
+
+Cosmetic "1" -- "1..*" CosmeticVariant
+Player "1" -- "0..*" PlayerCosmeticOwnership
+Cosmetic "1" -- "0..*" PlayerCosmeticOwnership
+Player "1" -- "0..*" PlayerLoadoutSnapshot
+Match "1" -- "0..*" PlayerLoadoutSnapshot
+CosmeticVariant "1" -- "0..*" PlayerLoadoutSnapshot
+
+Item "1" -- "1..*" ItemVariant
+Season "1" -- "0..*" Item
+Season "1" -- "0..*" ItemSeasonAvailability
+ItemVariant "1" -- "0..*" ItemSeasonAvailability
+
+Match "1" -- "0..*" InventoryEvent
+Player "1" -- "0..*" InventoryEvent
+ItemVariant "1" -- "0..*" InventoryEvent
+
+Match "1" -- "0..*" EliminationEvent
+Player "1" -- "0..*" EliminationEvent
+ItemVariant "0..1" -- "0..*" EliminationEvent
+
+Player "1" -- "0..*" PlayerRankHistory
+Season "1" -- "0..*" PlayerRankHistory
+Playlist "1" -- "0..*" PlayerRankHistory
+Match "0..1" -- "0..*" PlayerRankHistory
+
+Player "1" -- "0..*" PlayerSeasonStats
+Season "1" -- "0..*" PlayerSeasonStats
+Playlist "1" -- "0..*" PlayerSeasonStats
+
+note bottom of EliminationEvent
+  EliminationEvent references players as
+  eliminator, eliminated player, and optional assist.
+end note
+@enduml

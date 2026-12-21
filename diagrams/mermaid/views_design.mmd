@@ -1,0 +1,49 @@
+---
+title: JC2504 Analytical Virtual Tables
+config:
+  layout: elk
+---
+flowchart LR
+  classDef viewWeapon fill:#F8FBFF,stroke:#4F81BD,stroke-width:2px,color:#1F1F1F;
+  classDef viewRivalry fill:#FCF8FF,stroke:#8064A2,stroke-width:2px,color:#1F1F1F;
+  classDef viewOutfit fill:#F8FFF5,stroke:#70AD47,stroke-width:2px,color:#1F1F1F;
+  classDef source fill:#FFFFFF,stroke:#94A3B8,stroke-width:1.5px,color:#1F1F1F;
+
+  v_weapon_effectiveness["v_weapon_effectiveness<br/><br/>season_id<br/>season_name<br/>playlist_id<br/>playlist_name<br/>item_variant_id<br/>weapon_name<br/>variant_name<br/>rarity<br/>total_eliminations<br/>headshot_eliminations<br/>headshot_rate<br/>average_distance_m<br/>unique_eliminators<br/>matches_seen"]:::viewWeapon
+  v_player_rivalries["v_player_rivalries<br/><br/>season_id<br/>season_name<br/>player_low_id<br/>player_low_name<br/>player_high_id<br/>player_high_name<br/>low_eliminated_high_count<br/>high_eliminated_low_count<br/>total_encounters<br/>latest_match_id<br/>latest_event_time_seconds<br/>latest_eliminator_id<br/>latest_eliminated_id<br/>balance_gap"]:::viewRivalry
+  v_outfit_match_results["v_outfit_match_results<br/><br/>season_id<br/>season_name<br/>playlist_id<br/>playlist_name<br/>outfit_variant_id<br/>outfit_name<br/>variant_name<br/>style_name<br/>rarity<br/>appearances<br/>unique_players<br/>wins<br/>win_rate<br/>average_placement<br/>average_eliminations<br/>average_damage_dealt"]:::viewOutfit
+
+  v_weapon_effectiveness_elimination_events["elimination_events"]:::source
+  v_weapon_effectiveness_elimination_events --> v_weapon_effectiveness
+  v_weapon_effectiveness_matches["matches"]:::source
+  v_weapon_effectiveness_matches --> v_weapon_effectiveness
+  v_weapon_effectiveness_seasons["seasons"]:::source
+  v_weapon_effectiveness_seasons --> v_weapon_effectiveness
+  v_weapon_effectiveness_playlists["playlists"]:::source
+  v_weapon_effectiveness_playlists --> v_weapon_effectiveness
+  v_weapon_effectiveness_item_variants["item_variants"]:::source
+  v_weapon_effectiveness_item_variants --> v_weapon_effectiveness
+  v_weapon_effectiveness_items["items"]:::source
+  v_weapon_effectiveness_items --> v_weapon_effectiveness
+  v_player_rivalries_elimination_events["elimination_events"]:::source
+  v_player_rivalries_elimination_events --> v_player_rivalries
+  v_player_rivalries_matches["matches"]:::source
+  v_player_rivalries_matches --> v_player_rivalries
+  v_player_rivalries_seasons["seasons"]:::source
+  v_player_rivalries_seasons --> v_player_rivalries
+  v_player_rivalries_players["players"]:::source
+  v_player_rivalries_players --> v_player_rivalries
+  v_outfit_match_results_player_loadout_snapshots["player_loadout_snapshots"]:::source
+  v_outfit_match_results_player_loadout_snapshots --> v_outfit_match_results
+  v_outfit_match_results_match_participants["match_participants"]:::source
+  v_outfit_match_results_match_participants --> v_outfit_match_results
+  v_outfit_match_results_matches["matches"]:::source
+  v_outfit_match_results_matches --> v_outfit_match_results
+  v_outfit_match_results_seasons["seasons"]:::source
+  v_outfit_match_results_seasons --> v_outfit_match_results
+  v_outfit_match_results_playlists["playlists"]:::source
+  v_outfit_match_results_playlists --> v_outfit_match_results
+  v_outfit_match_results_cosmetic_variants["cosmetic_variants"]:::source
+  v_outfit_match_results_cosmetic_variants --> v_outfit_match_results
+  v_outfit_match_results_cosmetics["cosmetics"]:::source
+  v_outfit_match_results_cosmetics --> v_outfit_match_results

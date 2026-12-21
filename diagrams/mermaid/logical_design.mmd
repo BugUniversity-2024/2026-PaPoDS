@@ -1,0 +1,270 @@
+---
+title: JC2504 Fortnite Battle Royale Logical Design
+config:
+  layout: elk
+---
+erDiagram
+  direction LR
+  seasons {
+    int season_id PK
+    int chapter_no
+    int season_no
+    string season_name
+    datetime start_date
+    datetime end_date
+    string map_version
+  }
+
+  playlists {
+    int playlist_id PK
+    string playlist_name
+    string mode_name
+    int team_size
+    boolean build_enabled
+    boolean ranked_enabled
+    int max_players
+  }
+
+  players {
+    int player_id PK
+    string display_name
+    string region
+    int account_level
+    string platform
+    datetime created_at
+  }
+
+  matches {
+    int match_id PK
+    int season_id FK
+    int playlist_id FK
+    datetime started_at
+    datetime ended_at
+    int duration_seconds
+    int player_count
+    int storm_circle_count
+    int total_eliminations
+    int winning_team_id FK
+  }
+
+  teams {
+    int team_id PK
+    int match_id FK
+    int team_number
+    string party_name
+    int team_placement
+    int team_eliminations
+    int team_revives
+    int team_reboots
+    int team_materials_used
+  }
+
+  match_participants {
+    int match_participant_id PK
+    int match_id FK
+    int player_id FK
+    int team_id FK
+    int placement
+    boolean is_winner
+    int eliminations
+    int assists
+    int deaths
+    int damage_dealt
+    int damage_taken
+    decimal accuracy_percent
+    int headshots
+    int revives
+    int distance_travelled_m
+    int materials_harvested
+    int materials_used
+    int survival_seconds
+  }
+
+  cosmetics {
+    int cosmetic_id PK
+    string cosmetic_name
+    string cosmetic_type
+    string rarity
+    string series_name
+    datetime release_date
+  }
+
+  cosmetic_variants {
+    int cosmetic_variant_id PK
+    int cosmetic_id FK
+    string variant_name
+    string style_name
+    string primary_color
+    string secondary_color
+    boolean is_default
+  }
+
+  player_cosmetic_ownership {
+    int ownership_id PK
+    int player_id FK
+    int cosmetic_id FK
+    string unlock_source
+    datetime unlock_date
+    int purchase_price_vbucks
+    int battle_pass_level
+  }
+
+  player_loadout_snapshots {
+    int loadout_snapshot_id PK
+    int match_id FK
+    int player_id FK
+    int outfit_variant_id FK
+    int back_bling_variant_id FK
+    int pickaxe_variant_id FK
+    int glider_variant_id FK
+    int contrail_variant_id FK
+    int wrap_variant_id FK
+    int emote_variant_id FK
+    datetime snapshot_time
+  }
+
+  items {
+    int item_id PK
+    string item_name
+    string item_category
+    string base_description
+    boolean is_combat_item
+    int introduced_season_id FK
+  }
+
+  item_variants {
+    int item_variant_id PK
+    int item_id FK
+    string variant_name
+    string rarity
+    decimal damage
+    decimal fire_rate
+    int magazine_size
+    decimal reload_time_seconds
+    int effective_range_m
+    string special_mechanic
+  }
+
+  item_season_availability {
+    int availability_id PK
+    int season_id FK
+    int item_variant_id FK
+    boolean is_vaulted
+    datetime available_from
+    datetime available_to
+    string loot_pool_type
+  }
+
+  inventory_events {
+    int inventory_event_id PK
+    int match_id FK
+    int player_id FK
+    int item_variant_id FK
+    int event_time_seconds
+    string event_type
+    string source_type
+    int slot_number
+    int ammo_count
+    int quantity
+    int wood_amount
+    int stone_amount
+    int metal_amount
+  }
+
+  elimination_events {
+    int elimination_id PK
+    int match_id FK
+    int eliminator_player_id FK
+    int eliminated_player_id FK
+    int assist_player_id FK
+    int item_variant_id FK
+    int event_time_seconds
+    string damage_cause
+    decimal distance_meters
+    boolean is_headshot
+    boolean is_knockdown
+    boolean is_full_elimination
+  }
+
+  player_rank_history {
+    int rank_history_id PK
+    int player_id FK
+    int season_id FK
+    int playlist_id FK
+    int match_id FK
+    string rank_tier
+    int division_no
+    int rating_before
+    int rating_after
+    int rating_change
+  }
+
+  player_season_stats {
+    int season_stat_id PK
+    int player_id FK
+    int season_id FK
+    int playlist_id FK
+    int matches_played
+    int wins
+    int top10_finishes
+    int total_eliminations
+    int total_deaths
+    decimal average_placement
+    decimal win_rate
+    decimal kd_ratio
+  }
+
+  seasons ||--o{ matches : season_id
+  playlists ||--o{ matches : playlist_id
+  matches ||--o{ teams : match_id
+  matches ||--o{ match_participants : match_id
+  players ||--o{ match_participants : player_id
+  teams ||--o{ match_participants : team_id
+  cosmetics ||--o{ cosmetic_variants : cosmetic_id
+  players ||--o{ player_cosmetic_ownership : player_id
+  cosmetics ||--o{ player_cosmetic_ownership : cosmetic_id
+  matches ||--o{ player_loadout_snapshots : match_id
+  players ||--o{ player_loadout_snapshots : player_id
+  cosmetic_variants |o--o{ player_loadout_snapshots : fk_group_7
+  seasons |o--o{ items : introduced_season_id
+  items ||--o{ item_variants : item_id
+  seasons ||--o{ item_season_availability : season_id
+  item_variants ||--o{ item_season_availability : item_variant_id
+  matches ||--o{ inventory_events : match_id
+  players ||--o{ inventory_events : player_id
+  item_variants ||--o{ inventory_events : item_variant_id
+  matches ||--o{ elimination_events : match_id
+  players |o--o{ elimination_events : fk_group_3
+  item_variants |o--o{ elimination_events : item_variant_id
+  players ||--o{ player_rank_history : player_id
+  seasons ||--o{ player_rank_history : season_id
+  playlists ||--o{ player_rank_history : playlist_id
+  matches |o--o{ player_rank_history : match_id
+  players ||--o{ player_season_stats : player_id
+  seasons ||--o{ player_season_stats : season_id
+  playlists ||--o{ player_season_stats : playlist_id
+  teams |o--o{ matches : winning_team_id
+
+  classDef reference fill:#F8FBFF,stroke:#4F81BD,stroke-width:2px,color:#1F1F1F;
+  classDef match fill:#F7FAFF,stroke:#2F5597,stroke-width:2px,color:#1F1F1F;
+  classDef cosmetics fill:#FCF8FF,stroke:#8064A2,stroke-width:2px,color:#1F1F1F;
+  classDef items fill:#F8FFF5,stroke:#70AD47,stroke-width:2px,color:#1F1F1F;
+  classDef combat fill:#FFFDF5,stroke:#D6B656,stroke-width:2px,color:#1F1F1F;
+  classDef progression fill:#FCF8FF,stroke:#8064A2,stroke-width:2px,color:#1F1F1F;
+  class seasons reference
+  class playlists reference
+  class players reference
+  class matches match
+  class teams match
+  class match_participants match
+  class cosmetics cosmetics
+  class cosmetic_variants cosmetics
+  class player_cosmetic_ownership cosmetics
+  class player_loadout_snapshots cosmetics
+  class items items
+  class item_variants items
+  class item_season_availability items
+  class inventory_events items
+  class elimination_events combat
+  class player_rank_history progression
+  class player_season_stats progression
